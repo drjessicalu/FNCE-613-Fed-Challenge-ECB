@@ -392,6 +392,7 @@ th,td{padding:3px 6px}
 .hero-kpis .kpi .v{font-size:clamp(30px,5.6vh,50px)}
 .kpis.compact .kpi .v{font-size:clamp(16px,2.5vh,23px)}
 .kpi .v.sm{font-size:clamp(15px,2.3vh,21px)}
+.countup{font-variant-numeric:tabular-nums}
 .hero-nums{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;min-height:0}
 .hn-lab{letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-size:clamp(12px,1.7vh,15px)}
 .hn-row{display:flex;justify-content:center;gap:clamp(20px,4.5vw,58px);flex-wrap:wrap}
@@ -516,12 +517,12 @@ figure{display:block}
 <section class="scene" id="current-conditions" data-title="Current conditions" aria-hidden="true" data-short="Conditions" data-presenter="Kaniksha"><div class="scene-inner"><div class="scene-head"><span class="chap-num">03</span><h2>Current Conditions: Inflation is twice target and growth is softening</h2><span class="presenter p-kaniksha">Presenter: Kaniksha</span></div>
 <p class="eyebrow small">ECB Governing Council · Monetary policy meeting 16–17 December 2026</p>
 <div class="kpis hero-kpis">
-<div class="kpi"><div class="v">3.7%</div><div class="k">Headline HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v">2.4%</div><div class="k">Core HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v">2.50%</div><div class="k">Deposit facility rate today</div></div><div class="kpi"><div class="v">6.6%</div><div class="k">Unemployment, Oct 2026</div></div>
+<div class="kpi"><div class="v countup" data-to="3.7" data-dec="1" data-suf="%">3.7%</div><div class="k">Headline HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v countup" data-to="2.4" data-dec="1" data-suf="%">2.4%</div><div class="k">Core HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v countup" data-to="2.5" data-dec="2" data-suf="%">2.50%</div><div class="k">Deposit facility rate today</div></div><div class="kpi"><div class="v countup" data-to="6.6" data-dec="1" data-suf="%">6.6%</div><div class="k">Unemployment, Oct 2026</div></div>
 </div>
 <div class="cards demote">
-<div class="card"><h4>1 · Policy is not yet restrictive</h4><p class="big">Real DFR ≈ –0.8% → 0.0%</p><p>At or below neutral — with inflation at <b>2× target</b>.</p></div>
-<div class="card"><h4>2 · Expectations are drifting</h4><p class="big">5-yr consumer Eπ = 2.5%</p><p>SPF second-round effects for 2027 <b>more than doubled</b>.</p></div>
-<div class="card"><h4>3 · Room to act gradually</h4><p class="big">Wages steady ≈ 2.6%</p><p>Labour market cooling <span class="fx">→</span> <b>25 bp, not 50</b>.</p></div>
+<div class="card"><h4>1 · Policy is not yet restrictive</h4><p class="big">Real DFR ≈ <span class="countup" data-to="0.8" data-dec="1" data-pre="–" data-suf="%">–0.8%</span> → 0.0%</p><p>At or below neutral — with inflation at <b>2× target</b>.</p></div>
+<div class="card"><h4>2 · Expectations are drifting</h4><p class="big">5-yr consumer Eπ = <span class="countup" data-to="2.5" data-dec="1" data-suf="%">2.5%</span></p><p>SPF second-round effects for 2027 <b>more than doubled</b>.</p></div>
+<div class="card"><h4>3 · Room to act gradually</h4><p class="big">Wages steady ≈ <span class="countup" data-to="2.6" data-dec="1" data-suf="%">2.6%</span></p><p>Labour market cooling <span class="fx">→</span> <b>25 bp, not 50</b>.</p></div>
 </div>
 <p class="src">Data as of 2 December 2026.</p>
 <div class="takeaway">Real rates at or below neutral + inflation at 2× target <b>→ one step now, then pause.</b></div>
@@ -857,15 +858,23 @@ go(start);
 "use strict";
 function runCountups(scene){
   if(!scene) return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   scene.querySelectorAll('.countup').forEach(function(el){
     var to=parseFloat(el.getAttribute('data-to'),10);
     if(isNaN(to))return;
+    if(el._cuFinal===undefined)el._cuFinal=el.textContent;
+    var fin=el._cuFinal;
+    if(reduced){el.textContent=fin;return;}
+    var dec=parseInt(el.getAttribute('data-dec')||'0',10);
+    var pre=el.getAttribute('data-pre')||'', suf=el.getAttribute('data-suf')||'';
+    var run=(el._cuRun||0)+1; el._cuRun=run;
     var t0=null,dur=950;
     function step(ts){
+      if(el._cuRun!==run)return;
       if(!t0)t0=ts;
       var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
-      el.textContent=String(Math.round(to*e));
-      if(p<1)requestAnimationFrame(step); else el.textContent=String(to);
+      if(p<1){el.textContent=pre+(to*e).toFixed(dec)+suf;requestAnimationFrame(step);}
+      else el.textContent=fin;
     }
     requestAnimationFrame(step);
   });
