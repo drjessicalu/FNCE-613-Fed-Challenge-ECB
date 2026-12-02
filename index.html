@@ -314,11 +314,85 @@ html[data-theme="dark"] .tile.non text{fill:#E8E2D2}
 #transmission.play .flow-box{animation:flowin .45s ease forwards;animation-delay:var(--d,0s)}
 #transmission.play .flow-arrow{animation:fadein .3s ease forwards;animation-delay:var(--d,0s)}
 @keyframes flowin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-#methods .kpis{opacity:0}
-#methods.play .kpis{animation:fadein .8s ease .1s forwards}
+/* scene 12 lags timeline: a sweep crosses the 0–24 month axis; each channel bar draws in as the sweep reaches its start month */
+#transmission .lags{--lagname:196px;flex:none}
+#transmission .lags-axis,#transmission .lag-row{display:flex;align-items:center;gap:12px}
+#transmission .lag-name{flex:0 0 var(--lagname);font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--ink);line-height:1.15}
+#transmission .lags-axis{height:16px;margin-bottom:2px}
+#transmission .lags-axis .lag-track{position:relative;flex:1;height:16px}
+#transmission .lags-axis i{position:absolute;top:0;font-style:normal;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+#transmission .lags-axis i:first-child{transform:none}
+#transmission .lags-axis i:last-child{transform:translateX(-100%)}
+#transmission .lags-rows{position:relative}
+#transmission .lags-plot{position:absolute;top:0;bottom:0;left:calc(var(--lagname) + 12px);right:0;pointer-events:none}
+#transmission .lags-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--grid);opacity:.7}
+#transmission .lags-sweep{position:absolute;top:0;bottom:0;left:0;right:0}
+#transmission .lags-sweep i{position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(180deg,var(--gold2),var(--gold-deep));opacity:0}
+#transmission .lag-row{height:clamp(23px,3.1vh,28px)}
+#transmission .lag-row .lag-track{position:relative;flex:1;height:100%;border-bottom:1px solid var(--grid)}
+#transmission .lag-bar{position:absolute;top:50%;margin-top:-7px;height:13px;border-radius:7px;background:linear-gradient(90deg,var(--gold-deep),var(--gold2));transform:scaleX(0);transform-origin:0 50%}
+#transmission .lag-lab{position:absolute;top:50%;transform:translateY(-50%);padding-left:8px;font-size:11.5px;font-weight:700;color:#081226;white-space:nowrap;opacity:0}
+#transmission .lag-lab.free{color:var(--gold-text);padding-left:0}
+#transmission .lag-dot{position:absolute;left:-1px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:var(--gold);opacity:0}
+#transmission.play .lags-sweep i{animation:sweepmove 1.6s linear forwards}
+#transmission.play .lag-bar{animation:lagdraw .45s ease forwards;animation-delay:var(--d,0s)}
+#transmission.play .lag-lab{animation:fadein .3s ease forwards;animation-delay:var(--d,0s)}
+#transmission.play .lag-dot{animation:popin .3s ease .05s forwards}
+@keyframes lagdraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sweepmove{0%{left:0;opacity:0}4%{opacity:.85}94%{opacity:.85}100%{left:calc(100% - 2px);opacity:0}}
+@media (max-width:820px){#transmission .lags{--lagname:128px}}
+/* scene 15: sources panel on the scene — head, back rows, kpi strip, panel, thanks — staggered top to bottom */
+#methods .scene-head,#methods .kpi,#methods .back-row,#methods .src-panel,#methods .src-thanks{opacity:0}
+#methods.play .scene-head{animation:risein .45s ease forwards}
+#methods.play .back-row{animation:risein .45s ease .08s forwards}
+#methods.play .back-bottom{animation:risein .45s ease .72s forwards}
+#methods.play .kpi{animation:risein .45s ease forwards}
+#methods.play .kpi:nth-child(1){animation-delay:.16s}
+#methods.play .kpi:nth-child(2){animation-delay:.28s}
+#methods.play .kpi:nth-child(3){animation-delay:.4s}
+#methods.play .src-panel{animation:risein .45s ease .5s forwards}
+#methods.play .src-thanks{animation:risein .45s ease .62s forwards}
+@keyframes risein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* scene 15 sources panel: internally scrollable; group blocks and references roll in on scene entry */
+#methods .src-panel{flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.8vh,20px) clamp(14px,2vw,22px);scrollbar-width:thin}
+#methods .src-panel h3{margin:0 0 2px}
+#methods .accessed{margin:0 0 6px;font-size:clamp(11px,1.4vh,13px);color:var(--muted)}
+#methods .group-head{margin:14px 0 6px;font-size:clamp(12px,1.6vh,14.5px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text)}
+#methods .src-panel .refs{columns:1;margin:0}
+#methods .refs a{color:var(--gold-text);text-decoration:none;border-bottom:1px dotted var(--gold-line)}
+#methods .refs a:hover{text-decoration:underline}
+#methods .src-panel .src{margin-top:12px}
+#methods .src-panel .warn{margin-top:12px}
+#methods.play .src-panel .anim{animation:risein .3s ease both;animation-delay:var(--d,.55s)}
+#methods .back-row{flex:none;display:flex}
+#methods .back-btn{background:transparent;border:1px solid var(--gold-line);color:var(--gold-text);border-radius:999px;padding:5px 18px;font-size:12.5px;letter-spacing:.07em;cursor:pointer;font-family:inherit}
+#methods .back-btn:hover{background:var(--quote-bg)}
+#methods .src-thanks{flex:none;display:flex;align-items:baseline;justify-content:center;gap:10px;text-align:center;color:var(--gold-text)}
+#methods .src-thanks .st-big{font-size:clamp(20px,3.4vh,30px);font-weight:800}
+#methods .src-thanks .st-dot{opacity:.55;font-weight:800}
+#methods .src-thanks .st-q{font-size:clamp(14px,2.2vh,19px);font-weight:700;opacity:.85}
+@media print{#methods .scene-head,#methods .kpi,#methods .back-row,#methods .src-panel,#methods .src-thanks,#methods .src-panel .anim{opacity:1!important;animation:none!important}#methods .src-panel{overflow:visible;max-height:none}#methods .back-row{display:none!important}}
 #recommendation .rate .v .countup{color:inherit}
+/* scene 06: staggered card entrance (supply first) + Brent before/after bars */
+#external-shock .scene-inner>.cards>.card{opacity:0}
+#external-shock.play .scene-inner>.cards>.card{animation:cardin .55s ease forwards}
+#external-shock.play .scene-inner>.cards>.card:nth-child(2){animation:cardindim .55s ease .22s forwards}
+#external-shock.play .scene-inner>.cards>.card:nth-child(3){animation:cardindim .55s ease .34s forwards}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cardindim{from{opacity:0;transform:translateY(10px)}to{opacity:.9;transform:none}}
+#external-shock .brent-bars{display:flex;gap:14px;margin-top:clamp(7px,1.1vh,10px)}
+#external-shock .bb{display:flex;flex-direction:column;align-items:center;gap:3px}
+#external-shock .bb-v{font-size:clamp(11.5px,1.5vh,13.5px);font-weight:800;color:var(--muted)}
+#external-shock .bb-hi .bb-v{color:var(--gold-text)}
+#external-shock .bb-track{position:relative;width:clamp(34px,3.6vw,48px);height:clamp(40px,6.8vh,58px)}
+#external-shock .bb-track i{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:4px 4px 0 0;background:var(--chart-steel);transform:scaleY(0);transform-origin:50% 100%}
+#external-shock .bb-hi .bb-track i{background:linear-gradient(180deg,var(--gold2),var(--gold-deep))}
+#external-shock.play .bb-track i{animation:bbgrow .7s ease .3s forwards}
+#external-shock.play .bb-hi .bb-track i{animation-delay:.5s}
+@keyframes bbgrow{to{transform:scaleY(1)}}
 @media (prefers-reduced-motion: reduce){
-#ecb-vs-fed .fo-ecb,#ecb-vs-fed .fo-fed,#ecb-vs-fed .fo-vs,#taylor .eq-t,#transmission .flow-box,#transmission .flow-arrow,#methods .kpis{opacity:1;transform:none;animation:none}
+#ecb-vs-fed .fo-ecb,#ecb-vs-fed .fo-fed,#ecb-vs-fed .fo-vs,#taylor .eq-t,#transmission .flow-box,#transmission .flow-arrow,#transmission .lag-bar,#transmission .lag-lab,#transmission .lag-dot,#transmission .lags-sweep i,#methods .scene-head,#methods .kpi,#methods .back-row,#methods .src-panel,#methods .src-thanks,#external-shock .scene-inner>.cards>.card,#external-shock .bb-track i{opacity:1;transform:none;animation:none}
+#methods .src-panel .anim{opacity:1;transform:none;animation:none}
 }
 /* controls + drawer */
 .controls{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--bar-bg);border-top:1px solid var(--line);z-index:50;backdrop-filter:blur(8px)}
@@ -367,7 +441,7 @@ figure{display:block}
 .mapwrap{display:block}
 .mapwrap svg{height:auto}
 .draw{stroke-dashoffset:0!important}
-.bar,.tile,.risk-dot{opacity:1!important;transform:none!important}
+.bar,.tile,.risk-dot,.lag-bar,.lag-lab,.lag-dot{opacity:1!important;transform:none!important}
 .point,.star-marker{opacity:1!important}
 .tile.big rect{animation:none!important}
 .tile.big .star-marker{animation:none!important}
@@ -440,6 +514,48 @@ th,td{padding:3px 6px}
 .hike-sum p{margin:0 0 6px;font-size:clamp(12.5px,1.8vh,15.5px)}
 .opt-rows{margin-top:clamp(6px,1vh,10px)}
 .split.wide-right{grid-template-columns:.82fr 1.18fr}
+/* ===== house style pass: conclusions gold + uppercase + larger; support quieter + smaller; more air ===== */
+.takeaway{font-size:clamp(16px,2.3vh,21px);letter-spacing:.045em;text-transform:uppercase;color:var(--gold-text);padding:clamp(10px,1.55vh,16px) 18px;line-height:1.4}
+.takeaway b{color:var(--gold2)}
+html[data-theme="light"] .takeaway b{color:var(--gold-deep)}
+.closing-echo{font-size:clamp(14.5px,2.05vh,17.5px);text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.closing-line{font-size:clamp(16px,2.5vh,21px);text-transform:uppercase;letter-spacing:.04em}
+body{font-size:15px}
+.scene-head h2{font-size:clamp(15.5px,2.6vh,25px)}
+h3{font-size:clamp(13.5px,1.8vh,16.5px)}
+.lead{font-size:clamp(14px,1.9vh,17.5px)}
+.card p{font-size:clamp(11.5px,1.42vh,13.5px)}
+.callout p{font-size:clamp(12px,1.52vh,14px)}
+.row{font-size:clamp(11.5px,1.47vh,14px)}
+.stat-k{font-size:clamp(11px,1.42vh,13.5px)}
+.kpi .k{font-size:clamp(11px,1.38vh,12.5px)}
+figcaption{font-size:clamp(10px,1.28vh,12px)}
+.src{font-size:clamp(9px,1.18vh,11.5px)}
+table{font-size:clamp(10px,1.42vh,13.5px)}
+table.demote{font-size:clamp(9.5px,1.25vh,12px)}
+.quote{font-size:clamp(13px,1.8vh,16px)}
+.warn{font-size:clamp(11px,1.38vh,13px)}
+.sa{font-size:clamp(12px,1.7vh,15px)}
+.dl-note{font-size:clamp(12.5px,1.7vh,15px)}
+.data-layer table{font-size:clamp(10px,1.38vh,12px)}
+.scene{padding:clamp(10px,1.9vh,26px) 20px clamp(12px,2vh,28px)}
+.scene-inner{gap:clamp(8px,1.35vh,16px)}
+.scene-head{padding-bottom:clamp(6px,1.05vh,12px)}
+.split,.split.wide-left{gap:clamp(14px,1.8vw,26px)}
+.split>div{gap:clamp(8px,1.3vh,15px)}
+.cards{gap:clamp(10px,1.4vh,17px)}
+.card{padding:clamp(9px,1.4vh,14px) 17px}
+.callout{padding:clamp(8px,1.3vh,13px) 17px}
+.kpi{padding:clamp(9px,1.5vh,14px) 17px}
+.rate{padding:clamp(8px,1.3vh,12px) 15px}
+.stat{padding:clamp(7px,1.15vh,11px) 16px}
+.row{padding:clamp(6px,1vh,10px) 15px}
+.contrast{gap:10px}
+.scen-arrows{gap:9px}
+.bigrows{gap:clamp(12px,2.3vh,20px)}
+.stat-list{gap:clamp(7px,1.15vh,12px)}
+#one-rate .map-side{gap:clamp(7px,1.1vh,12px)}
+@media (max-width:820px){.scene-head h2{font-size:16px}}
 </style>
 <noscript><style>
 .topbar,.progress,.controls,.drawer,.scrim,.map-toggle,.scrub-layer,.chapbar,.cta-row{display:none!important}
@@ -454,7 +570,7 @@ figure{display:block}
 .mapwrap{display:block}
 .mapwrap svg{height:auto}
 .draw{stroke-dashoffset:0!important}
-.bar,.tile,.risk-dot{opacity:1!important;transform:none!important}
+.bar,.tile,.risk-dot,.lag-bar,.lag-lab,.lag-dot{opacity:1!important;transform:none!important}
 .point,.star-marker{opacity:1!important}
 .tile.big rect{animation:none!important}
 .tile.big .star-marker{animation:none!important}
@@ -577,9 +693,9 @@ figure{display:block}
 </div><p class="src">Sources: ECB key rates and MP statement, 29 Oct 2026; ECB account of 28–29 Oct meeting (pub. 26 Nov 2026); Eurostat HICP; ECB Sep 2026 staff projections; market odds from LSEG via Trading Economics (18 Nov), ECB Watch and rateprobability.com (23 Nov), WatchTower (23 Nov); Bund 3.22% on 25 Nov (Trading Economics); OAT 4.75% on 26 Nov (Banque de France via Idéal Investisseur); BTP 4.42% on 4 Nov (Il Sole 24 Ore).</p></div></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div></div></section>
 <section class="scene" id="external-shock" data-title="The external shock" aria-hidden="true" data-short="Shocks" data-presenter="Jessica"><div class="scene-inner"><div class="scene-head"><span class="chap-num">06</span><h2>The external shock is mainly on supply: energy, the dollar and Fed tightening</h2><span class="presenter p-jessica">Presenter: Jessica</span></div>
 <div class="cards">
-<div class="card hero-card"><h4>Energy</h4><p class="big">Brent ≈ $91–96</p><p>Up ≈50% y/y · gas prices tripled since the conflict began (≈€97/MWh, late Oct)</p><p><span class="tag">AD–AS: SRAS ← left: π ↑, Y ↓</span></p></div>
-<div class="card support"><h4>US Federal Reserve</h4><p class="big">3.75–4.00%</p><p>Hiked Sep 2026, held Oct (10–2, two dissents for a hike) · US 10-yr ≈5%</p><p><span class="tag">AD–AS: global yields ↑; euro weaker</span></p></div>
-<div class="card support"><h4>Exchange rate</h4><p class="big">EUR/USD ≈1.10</p><p>Euro –4.0% vs USD, –2.2% effective, since September</p><p><span class="tag">AD–AS: imported inflation ↑; net exports ↑</span></p></div>
+<div class="card hero-card"><h4>Energy</h4><p class="big">Brent ≈ $91–96</p><p>Up <span class="countup" data-to="50" data-pre="≈" data-suf="%">≈50%</span> y/y · gas prices tripled since the conflict began (<span class="countup" data-to="97" data-pre="≈€" data-suf="/MWh">≈€97/MWh</span>, late Oct)</p><div class="brent-bars" aria-hidden="true"><div class="bb bb-lo"><span class="bb-v">$71</span><span class="bb-track"><i style="--h:77.17%"></i></span></div><div class="bb bb-hi"><span class="bb-v">$92</span><span class="bb-track"><i style="--h:100%"></i></span></div></div><p><span class="tag">AD–AS: SRAS ← left: π ↑, Y ↓</span></p></div>
+<div class="card support"><h4>US Federal Reserve</h4><p class="big"><span class="countup" data-to="3.75" data-dec="2">3.75</span>–<span class="countup" data-to="4.00" data-dec="2" data-suf="%">4.00%</span></p><p>Hiked Sep 2026, held Oct (10–2, two dissents for a hike) · US 10-yr ≈5%</p><p><span class="tag">AD–AS: global yields ↑; euro weaker</span></p></div>
+<div class="card support"><h4>Exchange rate</h4><p class="big">EUR/USD <span class="countup" data-to="1.10" data-dec="2" data-pre="≈">≈1.10</span></p><p>Euro <span class="countup" data-to="4.0" data-dec="1" data-pre="–" data-suf="%">–4.0%</span> vs USD, –2.2% effective, since September</p><p><span class="tag">AD–AS: imported inflation ↑; net exports ↑</span></p></div>
 
 
 
@@ -680,7 +796,18 @@ figure{display:block}
 <div class="flow-box" style="--d:.48s"><strong>Aggregate demand</strong><span>and output gap</span></div><div class="flow-arrow" style="--d:.54s" aria-hidden="true">→</div>
 <div class="flow-box gold-box" style="--d:.60s"><strong>Inflation</strong><span>back toward 2%</span></div>
 </div>
-
+<div class="lags" aria-label="Typical lags by channel, in months">
+<div class="lags-axis" aria-hidden="true"><span class="lag-name"></span><div class="lag-track"><i style="left:0">0</i><i style="left:25%">6</i><i style="left:50%">12</i><i style="left:75%">18</i><i style="left:100%">24 months</i></div></div>
+<div class="lags-rows">
+<div class="lags-plot" aria-hidden="true"><span class="lags-grid" style="left:0"></span><span class="lags-grid" style="left:25%"></span><span class="lags-grid" style="left:50%"></span><span class="lags-grid" style="left:75%"></span><span class="lags-grid" style="left:100%;margin-left:-1px"></span><span class="lags-sweep"><i></i></span></div>
+<div class="lag-row"><span class="lag-name">Expectations</span><div class="lag-track"><span class="lag-dot"></span><span class="lag-lab free" style="left:18px;--d:.15s">Immediate</span></div></div>
+<div class="lag-row"><span class="lag-name">Exchange rate + net exports</span><div class="lag-track"><i class="lag-bar" style="left:0;width:25%;--d:0s"></i><span class="lag-lab" style="left:0;--d:.2s">0–6 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Bank lending</span><div class="lag-track"><i class="lag-bar" style="left:12.5%;width:25%;--d:.2s"></i><span class="lag-lab" style="left:12.5%;--d:.4s">3–9 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Household consumption</span><div class="lag-track"><i class="lag-bar" style="left:25%;width:25%;--d:.4s"></i><span class="lag-lab" style="left:25%;--d:.6s">6–12 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Business investment</span><div class="lag-track"><i class="lag-bar" style="left:37.5%;width:37.5%;--d:.6s"></i><span class="lag-lab" style="left:37.5%;--d:.8s">9–18 months</span></div></div>
+<div class="lag-row"><span class="lag-name">GDP and inflation</span><div class="lag-track"><i class="lag-bar" style="left:50%;width:50%;--d:.8s"></i><span class="lag-lab" style="left:50%;--d:1s">12–24 months</span></div></div>
+</div>
+</div>
 <div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="table-wrap"><table class="demote"><tr><th>Channel</th><th>Mechanism, with current data</th><th class="num">Typical lag</th></tr>
 <tr><td>Bank lending</td><td>Funding costs <span class="fx">→</span> loan rates ↑ · mortgage demand already fell · firm loan growth slowed to <strong>4.2%</strong></td><td class="num">3–9 months</td></tr>
 <tr><td>Household consumption</td><td>Saving incentive ↑ + debt service ↑ · confidence already weak at <strong>–17.9</strong></td><td class="num">6–12 months</td></tr>
@@ -745,32 +872,11 @@ figure{display:block}
 <p>Balance sheet: APP/PEPP run-off continues · TPI ready vs fragmentation · <b>Monitor:</b> Nov HICP, wages, expectations, revised Q3 GDP, energy, credit, spreads.</p></div><div class="callout"><h3>Should vs will</h3>
 <p>Markets price <strong>82–95%</strong> odds of +25 bp. Same move, different motive: <strong>protect the 2% anchor — not fight oil.</strong></p></div></div></div><p class="closing-line">✦ A small, reversible step today is cheaper than restoring credibility tomorrow. ✦</p><p class="closing-echo">One rate, 21 economies — one standard of price stability.</p><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
 </div></section>
-<section class="scene" id="methods" data-title="Methods &amp; Sources" aria-hidden="true" data-short="Sources"><div class="scene-inner"><div class="scene-head"><span class="chap-num">15</span><h2>Methods &amp; Sources</h2></div><div class="kpis support"><div class="kpi"><div class="v sm">ECB · Eurostat · EC · Fed</div><div class="k">Official sources</div></div><div class="kpi"><div class="v sm">2 Dec 2026</div><div class="k">Data as of</div></div><div class="kpi"><div class="v sm">Team assumptions</div><div class="k">Taylor inputs · scenarios · projections</div></div></div><div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="rows">
-<div class="row"><span class="rv">Sources</span><span class="rk">Official releases and data from the <b>ECB, Eurostat, the European Commission, the Federal Reserve</b> and market data providers, as cited in each scene.</span></div>
-<div class="row"><span class="rv">Methods</span><span class="rk">Charts are drawn from the published series cited in each scene; the tile map is a stylised grid, not to scale. <b>Taylor-rule inputs (r*, output gap), scenario probabilities and the team's 2027 projections are the team's own assumptions</b>, flagged in the relevant scenes.</span></div>
-<div class="row"><span class="rv">As of</span><span class="rk"><b>Data as of 2 December 2026.</b></span></div>
-</div><h3>References</h3><ul class="refs">
-<li><strong>ECB</strong> – Account of the monetary policy meeting of 28–29 Oct 2026 (pub. 26 Nov 2026): ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html</li>
-<li><strong>ECB</strong> – Monetary policy statement, 29 Oct 2026: ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html</li>
-<li><strong>ECB</strong> – Key interest rates / press conference page: ecb.europa.eu/press/press_conference/html/index.en.html</li>
-<li><strong>ECB</strong> – Staff macroeconomic projections, Sep 2026: ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html</li>
-<li><strong>ECB</strong> – Survey of Professional Forecasters Q4 2026 (30 Oct 2026): ecb.europa.eu/press/pr/date/2026/html/ecb.pr261030~e92c3c838c.en.html</li>
-<li><strong>ECB</strong> – Wage tracker release, 17 Jun 2026: ecb.europa.eu/press/pr/date/2026/html/ecb.pr260617~79dfc49802.en.html</li>
-<li><strong>ECB</strong> – Executive Board terms of office: ecb.europa.eu/ecb/decisions/eb/html/executive-board-terms-of-office.en.html; I. Schnabel speech, 30 Sep 2026</li>
-<li><strong>Eurostat</strong> – HICP releases (Jul–Nov 2026), GDP flash Q3 2026 (30 Oct and 13 Nov), unemployment: ec.europa.eu/eurostat/web/euro-indicators</li>
-<li><strong>HCOB / S&amp;P Global</strong> – Flash Eurozone PMI, 23 Nov 2026 (via InvestingLive, ActionForex)</li>
-<li><strong>European Commission</strong> – Consumer confidence, Oct 2026 (via Trading Economics); Autumn 2026 Economic Forecast (17 Nov 2026): economy-finance.ec.europa.eu</li>
-<li><strong>Federal Reserve</strong> – FOMC statements, 16 Sep and 28 Oct 2026: federalreserve.gov</li>
-<li><strong>China NBS</strong> – GDP Q3 2026 (19 Oct 2026): stats.gov.cn</li>
-<li><strong>Markets</strong> – Brent: CNBC, 25–26 Nov 2026; ECB odds: ecb-watch.eu, rateprobability.com/ecb, WatchTower (23 Nov); Bund: Trading Economics (25 Nov); OAT/Bund: Idéal Investisseur (26 Nov); BTP: Il Sole 24 Ore (Nov 2026)</li>
-<li><strong>ECB explainer</strong> – Rotation of voting rights (updated 1 Jan 2026); <strong>ESM</strong> – Bulgaria joins the euro (19 Jan 2026): esm.europa.eu; <strong>Brussels Signal</strong> – ECB neutral-rate range (Sep 2026); <strong>Euronews</strong> – national inflation, Oct 2026</li>
-</ul><p class="src">FNCE 6130 Fed Challenge · Learning Team 1 · Briefing to the ECB Governing Council, 16–17 December 2026 · Data as of 2 December 2026</p></div></div>
-
-
-
-<div class="warn"><strong>Disclaimer.</strong> This briefing was prepared by a student team (Learning Team 1) for a classroom exercise in FNCE 6130 Macroeconomics (Fed Challenge) at the Wharton School. The +25 bp hike is the team's proposed position, not official European Central Bank policy, and this page is not affiliated with or endorsed by the European Central Bank, the Federal Reserve, or Eurostat.</div>
-
-<div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div></div></section>
+<section class="scene" id="methods" data-title="Methods &amp; Sources" aria-hidden="true" data-short="Sources"><div class="scene-inner"><div class="scene-head"><span class="chap-num">15</span><h2>Methods &amp; Sources</h2></div><div class="back-row back-top"><button class="back-btn back-brief" type="button">← Back to the briefing</button></div><div class="kpis support"><div class="kpi"><div class="v sm">ECB · Eurostat · EC · Fed</div><div class="k">Official sources</div></div><div class="kpi"><div class="v sm">2 Dec 2026</div><div class="k">Data as of</div></div><div class="kpi"><div class="v sm">Team assumptions</div><div class="k">Taylor inputs · scenarios · projections</div></div></div><div class="src-panel"><h3 class="anim" style="--d:.55s">References</h3><p class="accessed anim" style="--d:.58s">Accessed 2 December 2026.</p><h4 class="group-head anim" style="--d:.62s">Official data</h4><ul class="refs"><li class="anim" style="--d:0.66s"><strong>ECB</strong> – Account of the monetary policy meeting of 28–29 Oct 2026 (pub. 26 Nov 2026): <a href="https://ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html</a></li><li class="anim" style="--d:0.695s"><strong>ECB</strong> – Monetary policy statement, 29 Oct 2026: <a href="https://ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html</a></li><li class="anim" style="--d:0.73s"><strong>ECB</strong> – Key interest rates / press conference page: <a href="https://ecb.europa.eu/press/press_conference/html/index.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/press_conference/html/index.en.html</a></li><li class="anim" style="--d:0.765s"><strong>ECB</strong> – Staff macroeconomic projections, Sep 2026: <a href="https://ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html</a></li><li class="anim" style="--d:0.8s"><strong>ECB</strong> – Survey of Professional Forecasters Q4 2026 (30 Oct 2026): <a href="https://ecb.europa.eu/press/pr/date/2026/html/ecb.pr261030~e92c3c838c.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/pr/date/2026/html/ecb.pr261030~e92c3c838c.en.html</a></li><li class="anim" style="--d:0.835s"><strong>ECB</strong> – Wage tracker release, 17 Jun 2026: <a href="https://ecb.europa.eu/press/pr/date/2026/html/ecb.pr260617~79dfc49802.en.html" target="_blank" rel="noopener">ecb.europa.eu/press/pr/date/2026/html/ecb.pr260617~79dfc49802.en.html</a></li><li class="anim" style="--d:0.87s"><strong>ECB</strong> – Executive Board terms of office: <a href="https://ecb.europa.eu/ecb/decisions/eb/html/executive-board-terms-of-office.en.html" target="_blank" rel="noopener">ecb.europa.eu/ecb/decisions/eb/html/executive-board-terms-of-office.en.html</a>; I. Schnabel speech, 30 Sep 2026</li><li class="anim" style="--d:0.905s"><strong>Eurostat</strong> – HICP releases (Jul–Nov 2026), GDP flash Q3 2026 (30 Oct and 13 Nov), unemployment: <a href="https://ec.europa.eu/eurostat/web/euro-indicators" target="_blank" rel="noopener">ec.europa.eu/eurostat/web/euro-indicators</a></li><li class="anim" style="--d:0.94s"><strong>European Commission</strong> – Consumer confidence, Oct 2026 (via Trading Economics); Autumn 2026 Economic Forecast (17 Nov 2026): <a href="https://economy-finance.ec.europa.eu" target="_blank" rel="noopener">economy-finance.ec.europa.eu</a></li><li class="anim" style="--d:0.975s"><strong>Federal Reserve</strong> – FOMC statements, 16 Sep and 28 Oct 2026: <a href="https://federalreserve.gov" target="_blank" rel="noopener">federalreserve.gov</a></li><li class="anim" style="--d:1.01s"><strong>China NBS</strong> – GDP Q3 2026 (19 Oct 2026): <a href="https://stats.gov.cn" target="_blank" rel="noopener">stats.gov.cn</a></li><li class="anim" style="--d:1.045s"><strong>ECB explainer</strong> – Rotation of voting rights (updated 1 Jan 2026); <strong>ESM</strong> – Bulgaria joins the euro (19 Jan 2026): <a href="https://esm.europa.eu" target="_blank" rel="noopener">esm.europa.eu</a>; <strong>Brussels Signal</strong> – ECB neutral-rate range (Sep 2026); <strong>Euronews</strong> – national inflation, Oct 2026</li></ul><h4 class="group-head anim" style="--d:1.08s">Market data</h4><ul class="refs"><li class="anim" style="--d:1.12s"><strong>HCOB / S&amp;P Global</strong> – Flash Eurozone PMI, 23 Nov 2026 (via InvestingLive, ActionForex)</li><li class="anim" style="--d:1.155s"><strong>Markets</strong> – Brent: CNBC, 25–26 Nov 2026; ECB odds: <a href="https://ecb-watch.eu" target="_blank" rel="noopener">ecb-watch.eu</a>, <a href="https://rateprobability.com/ecb" target="_blank" rel="noopener">rateprobability.com/ecb</a>, WatchTower (23 Nov); Bund: Trading Economics (25 Nov); OAT/Bund: Idéal Investisseur (26 Nov); BTP: Il Sole 24 Ore (Nov 2026)</li></ul><h4 class="group-head anim" style="--d:1.22s">Team assumptions &amp; methods</h4><div class="rows">
+<div class="row anim" style="--d:1.26s"><span class="rv">Sources</span><span class="rk">Official releases and data from the <b>ECB, Eurostat, the European Commission, the Federal Reserve</b> and market data providers, as cited in each scene.</span></div>
+<div class="row anim" style="--d:1.33s"><span class="rv">Methods</span><span class="rk">Charts are drawn from the published series cited in each scene; the tile map is a stylised grid, not to scale. <b>Taylor-rule inputs (r*, output gap), scenario probabilities and the team's 2027 projections are the team's own assumptions</b>, flagged in the relevant scenes.</span></div>
+<div class="row anim" style="--d:1.4s"><span class="rv">As of</span><span class="rk"><b>Data as of 2 December 2026.</b></span></div>
+</div><p class="src anim" style="--d:1.47s">FNCE 6130 Fed Challenge · Learning Team 1 · Briefing to the ECB Governing Council, 16–17 December 2026 · Data as of 2 December 2026</p><div class="warn anim" style="--d:1.54s"><strong>Disclaimer.</strong> This briefing was prepared by a student team (Learning Team 1) for a classroom exercise in FNCE 6130 Macroeconomics (Fed Challenge) at the Wharton School. The +25 bp hike is the team's proposed position, not official European Central Bank policy, and this page is not affiliated with or endorsed by the European Central Bank, the Federal Reserve, or Eurostat.</div></div><div class="src-thanks"><span class="st-big">Thank you</span><span class="st-dot">·</span><span class="st-q">Questions?</span></div><div class="back-row back-bottom"><button class="back-btn back-brief" type="button">← Back to the briefing</button></div></div></section>
 </main>
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-hidden="true" aria-label="Chapters">
@@ -790,13 +896,14 @@ figure{display:block}
 "use strict";
 var scenes=Array.prototype.slice.call(document.querySelectorAll('.scene'));
 var titles=scenes.map(function(s){return s.getAttribute('data-title')||'';});
-var cur=0, buf='', timer=null;
+var cur=0, buf='', timer=null, lastBrief=0;
 var topTitle=document.getElementById('topTitle'), counter=document.getElementById('counter'),
     fill=document.getElementById('progressFill'), drawer=document.getElementById('drawer'),
     scrim=document.getElementById('scrim'),
     chapBtns=Array.prototype.slice.call(document.querySelectorAll('.chap-list button'));
 function go(i){
   if(i<0)i=0; if(i>scenes.length-1)i=scenes.length-1; cur=i;
+  if(scenes[i].id!=='methods')lastBrief=i;
   scenes.forEach(function(s,j){
     var on=j===i;
     s.classList.toggle('active',on);
@@ -823,6 +930,8 @@ function toggleFS(){
 }
 var startBtn=document.getElementById('startBtn');
 if(startBtn)startBtn.addEventListener('click',function(){go(1);});
+function goBack(){go(lastBrief);}
+document.querySelectorAll('.back-brief').forEach(function(b){b.addEventListener('click',goBack);});
 document.getElementById('prevBtn').addEventListener('click',prev);
 document.getElementById('nextBtn').addEventListener('click',next);
 document.getElementById('chaptersBtn').addEventListener('click',openDrawer);
@@ -851,7 +960,7 @@ document.addEventListener('keydown',function(e){
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
   else if(k==='Home'){e.preventDefault();go(0);}
   else if(k==='End'){e.preventDefault();go(scenes.length-1);}
-  else if(k==='Escape'){closeDrawer();}
+  else if(k==='Escape'){if(drawer.classList.contains('open')){closeDrawer();}else if(scenes[cur].id==='methods'){goBack();}}
   else if(k==='f'||k==='F'){toggleFS();}
   else if(k==='t'||k==='T'){toggleTheme();}
   else if(/^[0-9]$/.test(k)){
