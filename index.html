@@ -125,7 +125,6 @@ html[data-theme="light"] .cover-stars{opacity:.4}
 .cta.primary:hover{filter:brightness(1.08)}
 .cta.ghost{background:transparent;color:var(--gold-text)}
 .cta.ghost:hover{background:var(--quote-bg)}
-.cta.ghost.playing{background:var(--gold);color:#081226}
 .presenter-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);flex:none}
 .pl-item{white-space:nowrap}
 .pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pc,var(--gold));margin-right:5px}
@@ -448,7 +447,6 @@ figure{display:block}
 </div>
 <div class="cta-row">
 <button type="button" class="cta primary" id="startBtn">Start →</button>
-<button type="button" class="cta ghost" id="playBtn">▶ Play</button>
 </div>
 <div class="kpis">
 <div class="kpi"><div class="v">3.7%</div><div class="k">Headline HICP, Nov 2026 flash (Oct: 4.0%)</div></div><div class="kpi"><div class="v">2.4%</div><div class="k">Core HICP, Nov 2026 flash (Oct: 2.6%)</div></div><div class="kpi"><div class="v">6.6%</div><div class="k">Unemployment, Oct 2026 — and rising</div></div><div class="kpi"><div class="v">2.50%</div><div class="k">Deposit facility rate today</div></div>
@@ -462,7 +460,7 @@ figure{display:block}
 <span class="pl-item"><span class="pdot" style="background:#6FA8A0"></span>Yang · 13, 14</span>
 </div>
 <p class="team">Presented by <strong>Kaniksha Desai · Roger Jin · Jessica Lu · Philipp Nonnast · Yedige Tlegenov · Yang Ye</strong></p>
-<p class="cover-hint">Use ← → or the chapter list to present · 0–15 jump · F fullscreen · T theme · Play auto-advances every 20 seconds</p>
+<p class="cover-hint">Use ← → or the chapter list to present · 0–15 jump · F fullscreen · T theme</p>
 </div></section>
 <section class="scene" id="ecb-vs-fed" data-title="ECB vs Federal Reserve" aria-hidden="true" data-short="Mandate" data-presenter="Kaniksha"><div class="scene-inner"><div class="scene-head"><span class="chap-num">01</span><h2>ECB vs Federal Reserve: one goal and 21 governments make the ECB's job different</h2><span class="presenter p-kaniksha">Presenter: Kaniksha</span></div><div class="faceoff"><div class="fo-side fo-ecb"><div class="fo-name">European Central Bank</div><div class="fo-big">1 goal · 21 governments</div></div><div class="fo-vs">vs</div><div class="fo-side fo-fed"><div class="fo-name">US Federal Reserve</div><div class="fo-big">2 goals · 1 government</div></div></div><div class="contrast support"><div class="c-row"><span class="c-side">Price stability first</span><span class="c-lab">Mandate</span><span class="c-side">Maximum employment + stable prices, equal weight</span></div><div class="c-row"><span class="c-side">2% HICP, symmetric</span><span class="c-lab">Inflation target</span><span class="c-side">2% PCE, longer run</span></div><div class="c-row"><span class="c-side">21 votes, governors rotate monthly</span><span class="c-lab">Who votes</span><span class="c-side">12 voters, rotate yearly</span></div></div><div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><p class="dl-note">Same shock, different rulebook: <b>the ECB must put inflation first.</b></p><div class="table-wrap"><table><tr><th></th><th>European Central Bank</th><th>US Federal Reserve</th></tr><tr><td><strong>Legal mandate</strong></td><td>Price stability first (Art. 127 TFEU); supports EU policies</td><td>Dual mandate: maximum employment + stable prices, weighted equally (Federal Reserve Act)</td></tr><tr><td><strong>Inflation target</strong></td><td>2% HICP, symmetric, medium term</td><td>2% PCE inflation, longer run</td></tr><tr><td><strong>Decision body</strong></td><td>Governing Council: 27 members, 21 votes; governors rotate monthly</td><td>FOMC: 12 voters (7 Governors, NY Fed, 4 rotating presidents); rotates yearly</td></tr><tr><td><strong>Policy rate today</strong></td><td>Deposit facility rate (DFR) <strong>2.50%</strong></td><td>Fed funds target range <strong>3.75–4.00%</strong></td></tr><tr><td><strong>Transparency</strong></td><td>Consensus: no individual votes; accounts after ≈4 weeks</td><td>Named votes + dissents (10–2 in Oct 2026); minutes after 3 weeks; quarterly dot plot</td></tr><tr><td><strong>Fiscal counterpart</strong></td><td>21 national treasuries, no common budget; spreads can diverge (TPI backstop)</td><td>One federal Treasury, one benchmark bond market</td></tr><tr><td><strong>Economies served</strong></td><td>21 countries, different growth + inflation</td><td>One country, 12 Federal Reserve districts</td></tr></table></div><div class="cards demote">
 <div class="card"><h4>π 4% + unemployment ↑</h4><p>A dual-mandate bank faces a real trade-off — <b>the ECB treaty puts inflation first</b>.</p></div>
@@ -738,7 +736,7 @@ figure{display:block}
 <nav class="drawer" id="drawer" aria-hidden="true" aria-label="Chapters">
 <button class="tbtn drawer-close" id="drawerClose" type="button">Close ✕</button>
 <h2>Chapters</h2>
-<p class="drawer-sub">16 scenes · keys 0–15 jump · ← → move · F fullscreen · T theme · Play auto-advances</p>
+<p class="drawer-sub">16 scenes · keys 0–15 jump · ← → move · F fullscreen · T theme</p>
 <ol class="chap-list"><li><button type="button" data-go="0"><span class="n">00</span><span>Cover</span></button></li><li><button type="button" data-go="1"><span class="n">01</span><span>ECB vs Federal Reserve<span class="p">Presenter: Kaniksha</span></span></button></li><li><button type="button" data-go="2"><span class="n">02</span><span>One interest rate for 21 economies<span class="p">Presenter: Roger</span></span></button></li><li><button type="button" data-go="3"><span class="n">03</span><span>Current conditions<span class="p">Presenter: Kaniksha</span></span></button></li><li><button type="button" data-go="4"><span class="n">04</span><span>The economic dashboard<span class="p">Presenter: Roger</span></span></button></li><li><button type="button" data-go="5"><span class="n">05</span><span>Financial conditions<span class="p">Presenter: Jessica</span></span></button></li><li><button type="button" data-go="6"><span class="n">06</span><span>The external shock<span class="p">Presenter: Jessica</span></span></button></li><li><button type="button" data-go="7"><span class="n">07</span><span>Forecast and scenarios for 2027<span class="p">Presenter: Philipp</span></span></button></li><li><button type="button" data-go="8"><span class="n">08</span><span>AD–AS<span class="p">Presenter: Philipp</span></span></button></li><li><button type="button" data-go="9"><span class="n">09</span><span>Phillips curve<span class="p">Presenter: Philipp</span></span></button></li><li><button type="button" data-go="10"><span class="n">10</span><span>Taylor rule and real rates<span class="p">Presenter: Yedige</span></span></button></li><li><button type="button" data-go="11"><span class="n">11</span><span>Taylor rule inputs<span class="p">Presenter: Yedige</span></span></button></li><li><button type="button" data-go="12"><span class="n">12</span><span>Transmission and lags<span class="p">Presenter: Yedige</span></span></button></li><li><button type="button" data-go="13"><span class="n">13</span><span>Risks and the three options<span class="p">Presenter: Yang</span></span></button></li><li><button type="button" data-go="14"><span class="n">14</span><span>Recommendation to the Governing Council<span class="p">Presenter: Yang</span></span></button></li><li><button type="button" data-go="15"><span class="n">15</span><span>Methods &amp; Sources</span></button></li></ol>
 </nav>
 <div class="controls">
@@ -783,24 +781,8 @@ function toggleFS(){
   if(document.fullscreenElement){document.exitFullscreen();}
   else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
 }
-var playTimer=null, playing=false;
-var playBtn=document.getElementById('playBtn'), startBtn=document.getElementById('startBtn');
-function stopPlay(){
-  if(playTimer){clearInterval(playTimer);playTimer=null;}
-  playing=false;
-  if(playBtn){playBtn.textContent='▶ Play';playBtn.classList.remove('playing');}
-}
-function startPlay(){
-  stopPlay(); playing=true;
-  if(playBtn){playBtn.textContent='■ Stop';playBtn.classList.add('playing');}
-  playTimer=setInterval(function(){
-    if(cur>=scenes.length-1){stopPlay();return;}
-    next();
-  },20000);
-}
-if(startBtn)startBtn.addEventListener('click',function(){stopPlay();go(1);});
-if(playBtn)playBtn.addEventListener('click',function(){if(playing)stopPlay();else startPlay();});
-document.addEventListener('pointerdown',function(e){ if(playing&&e.target!==playBtn)stopPlay(); });
+var startBtn=document.getElementById('startBtn');
+if(startBtn)startBtn.addEventListener('click',function(){go(1);});
 document.getElementById('prevBtn').addEventListener('click',prev);
 document.getElementById('nextBtn').addEventListener('click',next);
 document.getElementById('chaptersBtn').addEventListener('click',openDrawer);
@@ -824,7 +806,6 @@ function jumpBuf(){
 }
 document.addEventListener('keydown',function(e){
   if(e.metaKey||e.ctrlKey||e.altKey)return;
-  stopPlay();
   var k=e.key;
   if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();next();}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev();}
