@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECB Fed Challenge — Charts &amp; Data Only</title>
+<style>
+:root{--ink:#eef2f8;--gold:#d9b45b;--navy:#0a1a30;--panel:#10233f;--line:#27405f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+header.cover{padding:56px 20px 30px;text-align:center;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:0 0 8px}
+.sub{color:#b9c6d8;font-size:14px;margin:0 0 10px}
+.hero-bp{font-size:84px;margin:6px 0;color:var(--gold);font-weight:800}
+.claim{color:#dbe4f0;font-size:16px;margin:4px 0 22px}
+.rates{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.rate{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:210px}
+.rate .k{font-size:12px;color:#9fb2c9;text-transform:uppercase;letter-spacing:.08em}
+.rate .v{font-size:24px;font-weight:700;margin-top:4px}
+.rate .v span{color:var(--gold)}
+nav.toc{position:sticky;top:0;background:rgba(10,26,48,.95);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--line);z-index:5}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:12.5px;border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+nav.toc a:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+.dsec{padding:34px 0 8px;border-bottom:1px solid var(--line)}
+.dsec h2{color:var(--gold);font-size:21px;margin:0 0 16px;letter-spacing:.02em}
+.dsec svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:#16304f;color:#dbe4f0}
+td.num,th.num{text-align:right}
+.kpis,.hero-nums{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.kpi,.hn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.src-note{color:#9fb2c9;font-size:13px}
+.src-list{font-size:12px;color:#9fb2c9;line-height:1.55}
+footer{text-align:center;color:#7d90a9;font-size:12px;padding:26px 10px 40px}
+.scene{position:absolute;inset:89px 0 56px 0;overflow:hidden;padding:clamp(8px,1.6vh,24px) 20px clamp(10px,1.8vh,26px);display:none}
+.scene.active{display:block}
+.scene-inner{max-width:1180px;margin:0 auto;position:relative;height:100%;display:flex;flex-direction:column;gap:clamp(6px,1.1vh,13px)}
+.scene-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--gold-deep);padding-bottom:clamp(5px,.9vh,10px);flex:none;flex-wrap:nowrap}
+.scene-head::after{content:"✦";color:var(--gold);font-size:13px;margin-left:2px;flex:none}
+.scene-head h2{margin:0;font-size:clamp(16.5px,2.75vh,26px);line-height:1.18;color:var(--ink);flex:1;min-width:0}
+/* cover */
+.cover-scene .scene-inner{max-width:1060px}
+.rates{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(8px,1.2vh,12px)}
+.rate{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:clamp(8px,1.3vh,12px) 13px;background:var(--surface)}
+.rate .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.rate .v{font-size:clamp(17px,2.9vh,24px);font-weight:800;color:var(--ink)}
+.rate .v span{color:var(--gold-text)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px}
+.kpi{flex:1 1 160px;background:var(--surface);border:1px solid var(--gold-line);border-radius:12px;padding:clamp(9px,1.5vh,14px) 15px}
+.kpi.solo{flex:none}
+.kpi .v{font-size:clamp(18px,3.5vh,29px);font-weight:800;color:var(--gold-text);line-height:1.12}
+.kpi .k{font-size:clamp(11.5px,1.45vh,13px);color:var(--muted);margin-top:2px}
+.cover-scene .rates{margin-top:0}
+.cover-scene .rate{padding:clamp(6px,1vh,10px) 12px}
+.cover-scene .rate .v{font-size:clamp(15px,2.3vh,20px)}
+.cover-scene .kpi{padding:clamp(6px,1vh,10px) 12px}
+.cover-scene .kpi .v{font-size:clamp(15px,2.4vh,20px)}
+/* visual hierarchy: demoted supporting material, highlighted decision rows */
+table.demote{font-size:clamp(10px,1.32vh,12.5px)}
+table.demote td{color:var(--muted)}
+table.demote tr.hlrow td{color:var(--ink);background:rgba(212,175,55,.10);font-weight:600}
+table.demote td.hl{color:var(--gold-text)}
+table.demote th.hl{background:var(--gold-deep);color:#081226;font-weight:800}
+.table-wrap{overflow:hidden;margin:0;flex:none}
+table{border-collapse:collapse;width:100%;font-size:clamp(10.5px,1.5vh,14.5px);background:var(--surface);line-height:1.28}
+td.num,th.num{text-align:right}
+td.hl{background:rgba(212,175,55,.18)!important;font-weight:700}
+.legend{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.chip.euro-chip{border-color:var(--gold-line);color:var(--gold-text)}
+.chip.big-chip{color:var(--gold-text);border-color:var(--gold)}
+.chip.het-low{background:#5B7CA6;color:#081226;border-color:#5B7CA6}
+.chip.het-high{background:var(--gold-deep);color:#081226;border-color:var(--gold-deep)}
+.mapwrap svg{width:100%;height:100%}
+/* scene 02 layout: map half / text half */
+#one-rate .scene-inner{max-width:1360px}
+#one-rate .map-side .kpi{padding:clamp(7px,1.1vh,11px) 12px}
+.scene.play .fillbar i{width:var(--w)}
+.grid{stroke:var(--grid);stroke-width:1}
+.axis-lab{font-size:12px;fill:var(--muted)}
+.val-lab{font-size:13px;font-weight:600;fill:var(--ink)}
+.gold-lab{fill:var(--gold-text)}
+.line{stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.series-main{stroke:var(--chart-main)}
+.series-gold{stroke:var(--chart-gold)}
+.target-line{stroke:var(--gold-deep);stroke-width:1.6}
+.target-lab{font-size:12px;fill:var(--gold-text)}
+.point{fill:var(--chart-main)}
+.star-marker{fill:var(--gold);stroke:var(--gold-deep);stroke-width:1}
+.bar-gold{fill:var(--chart-gold)}
+.bar-steel{fill:var(--chart-steel)}
+.bar-ink{fill:var(--bar-ink)}
+.scene.play .draw{animation:drawin 1.15s ease forwards}
+.bar{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.scene.play .bar{animation:grow .7s ease forwards;animation-delay:var(--d,0s)}
+.point,.star-marker{opacity:0}
+.scene.play .point,.scene.play .star-marker{animation:fadein .5s ease .5s forwards}
+.scene.play .tile{animation:tilein .45s ease forwards;animation-delay:var(--d,0s)}
+.tile.big .star-marker{animation:fadein .5s ease 1s forwards,twinkle 3.4s ease-in-out 1.9s infinite}
+.scene.play .risk-dot{animation:fadein .5s ease .3s forwards}
+/* motion pass: scene-entry motion for 01, 10, 12, 15 */
+#ecb-vs-fed .fo-ecb,#ecb-vs-fed .fo-fed,#ecb-vs-fed .fo-vs{opacity:0}
+#ecb-vs-fed.play .fo-ecb{animation:slideinL .6s ease forwards}
+#ecb-vs-fed.play .fo-fed{animation:slideinR .6s ease forwards}
+#ecb-vs-fed.play .fo-vs{animation:popin .35s ease .45s forwards}
+/* scene 15: sources panel on the scene — head, back rows, kpi strip, panel, thanks — staggered top to bottom */
+#methods .scene-head,#methods .kpi,#methods .back-row,#methods .src-panel,#methods .src-thanks{opacity:0}
+#methods.play .scene-head{animation:risein .45s ease forwards}
+#methods.play .kpi{animation:risein .45s ease forwards}
+#methods.play .kpi:nth-child(1){animation-delay:.16s}
+#methods.play .kpi:nth-child(2){animation-delay:.28s}
+#methods.play .kpi:nth-child(3){animation-delay:.4s}
+#recommendation .rate .v .countup{color:inherit}
+/* scene 06: staggered card entrance (supply first) + Brent before/after bars */
+#external-shock .scene-inner>.cards>.card{opacity:0}
+#external-shock.play .scene-inner>.cards>.card{animation:cardin .55s ease forwards}
+#external-shock.play .scene-inner>.cards>.card:nth-child(2){animation:cardindim .55s ease .22s forwards}
+#external-shock.play .scene-inner>.cards>.card:nth-child(3){animation:cardindim .55s ease .34s forwards}
+.scene-head h2{font-size:16.5px}
+table{font-size:11.5px}
+.scene .support{display:block!important}
+.scene{position:static!important;display:block!important;overflow:visible;padding:16px 0;page-break-after:always;break-after:page}
+.scene-inner{height:auto;display:block}
+.mapwrap svg{height:auto}
+.bar,.tile,.risk-dot,.lag-bar,.lag-lab,.lag-dot{opacity:1!important;transform:none!important}
+.point,.star-marker{opacity:1!important}
+.tile.big .star-marker{animation:none!important}
+.takeaway,.callout,.card,.stat,.row,.kpi,.rate,.flow-box{margin-bottom:10px}
+table{font-size:10.5px}
+.scene-head h2{font-size:19px}
+.kpi .v,.stat-v,.rate .v{font-size:17px}
+.scene.data-open .data-layer{display:flex;position:fixed;inset:0;z-index:300;background:rgba(4,10,24,.74);align-items:center;justify-content:center;padding:22px}
+.data-layer table{font-size:clamp(10.5px,1.45vh,12.5px)}
+.data-layer .table-wrap{margin-bottom:8px}
+.fo-name{font-size:clamp(12px,1.7vh,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fo-big{font-size:clamp(29px,6.2vh,56px);font-weight:800;line-height:1.14;color:var(--ink)}
+.fo-ecb .fo-big{color:var(--gold)}
+.fo-vs{font-size:clamp(15px,2.4vh,22px);font-weight:700;color:var(--gold);border:1px solid var(--gold-line);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
+.c-row{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(8px,1.4vh,12px) 16px;font-size:clamp(13px,1.9vh,17px)}
+.c-row .c-side:first-child{text-align:right}
+.c-lab{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.76em;white-space:nowrap}
+.hero-fig svg{flex:1 1 auto;min-height:0;width:100%}
+.hero-kpis .kpi .v{font-size:clamp(30px,5.6vh,50px)}
+.kpis.compact .kpi .v{font-size:clamp(16px,2.5vh,23px)}
+.kpi .v.sm{font-size:clamp(15px,2.3vh,21px)}
+.hn-lab{letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-size:clamp(12px,1.7vh,15px)}
+.hn-row{display:flex;justify-content:center;gap:clamp(20px,4.5vw,58px);flex-wrap:wrap}
+.hn .v{font-size:clamp(36px,7.2vh,66px);font-weight:800;color:var(--gold);line-height:1.05}
+.hn .k{color:var(--muted);font-size:clamp(12px,1.7vh,15px)}
+.scen-arrows{flex:none;display:flex;flex-direction:column;gap:7px}
+.sa-tag{color:var(--gold);font-weight:800;margin-right:9px;white-space:nowrap}
+.brow{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.2vh,20px) 22px}
+.b-lab{font-size:clamp(15px,2.2vh,20px);font-weight:700}
+.b-lab small{display:block;color:var(--muted);font-weight:400;font-size:.72em;margin-top:2px}
+.b-arrow{color:var(--gold);font-size:clamp(18px,3vh,26px)}
+.b-val{margin-left:auto;font-size:clamp(30px,5.6vh,50px);font-weight:800;color:var(--gold);line-height:1}
+.b-delta{font-size:clamp(12px,1.7vh,15px);color:var(--muted);white-space:nowrap}
+.brow-sm{padding:clamp(8px,1.4vh,13px) 22px}
+.brow-sm .b-val{font-size:clamp(22px,4vh,36px)}
+.brow-sm .b-lab{font-size:clamp(13px,1.9vh,17px)}
+.scene-head h2{font-size:clamp(15.5px,2.6vh,25px)}
+.kpi .k{font-size:clamp(11px,1.38vh,12.5px)}
+table{font-size:clamp(10px,1.42vh,13.5px)}
+table.demote{font-size:clamp(9.5px,1.25vh,12px)}
+.data-layer table{font-size:clamp(10px,1.38vh,12px)}
+.scene{padding:clamp(10px,1.9vh,26px) 20px clamp(12px,2vh,28px)}
+.scene-inner{gap:clamp(8px,1.35vh,16px)}
+.scene-head{padding-bottom:clamp(6px,1.05vh,12px)}
+.kpi{padding:clamp(9px,1.5vh,14px) 17px}
+.rate{padding:clamp(8px,1.3vh,12px) 15px}
+.scen-arrows{gap:9px}
+.scene{position:relative!important;inset:auto;display:block!important;overflow:visible;padding:22px}
+.scene-inner{height:auto;display:block}
+.mapwrap svg{height:auto}
+.bar,.tile,.risk-dot,.lag-bar,.lag-lab,.lag-dot{opacity:1!important;transform:none!important}
+.point,.star-marker{opacity:1!important}
+.tile.big .star-marker{animation:none!important}
+.takeaway,.callout,.card,.stat,.row,.kpi,.rate,.flow-box{margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="cover">
+<p class="eyebrow">FNCE 6130 Macroeconomics · Fed Challenge</p>
+<p class="sub">A monetary policy briefing to the ECB Governing Council · Meeting of 16–17 December 2026</p>
+<h1 class="hero-bp">+25 bp</h1>
+<p class="claim">Raise all three key rates by 25 basis points — then a data-dependent pause, meeting by meeting.</p>
+<div class="rates">
+<div class="rate"><div class="k">Deposit facility rate (DFR)</div><div class="v">2.50% <span>→ 2.75%</span></div></div>
+<div class="rate"><div class="k">Main refinancing rate (MRO)</div><div class="v">2.65% <span>→ 2.90%</span></div></div>
+<div class="rate"><div class="k">Marginal lending rate (MLF)</div><div class="v">2.90% <span>→ 3.15%</span></div></div>
+</div>
+</header>
+<nav class="toc"><a href="#s01">01 Mandate</a><a href="#s02">02 Economies</a><a href="#s03">03 Conditions</a><a href="#s04">04 Dashboard</a><a href="#s05">05 Markets</a><a href="#s06">06 Shocks</a><a href="#s07">07 Forecast</a><a href="#s08">08 AD–AS</a><a href="#s09">09 Phillips</a><a href="#s10">10 Taylor</a><a href="#s11">11 Inputs</a><a href="#s12">12 Transmission</a><a href="#s13">13 Risks</a><a href="#s14">14 Decision</a></nav>
+<main>
+<section class="dsec" id="s01"><h2>01 · Mandate</h2><div class="faceoff"><div class="fo-side fo-ecb"><div class="fo-name">European Central Bank</div><div class="fo-big">1 goal · 21 governments</div></div><div class="fo-vs">vs</div><div class="fo-side fo-fed"><div class="fo-name">US Federal Reserve</div><div class="fo-big">2 goals · 1 government</div></div></div>
+<div class="contrast support"><div class="c-row"><span class="c-side">Price stability first</span><span class="c-lab">Mandate</span><span class="c-side">Maximum employment + stable prices, equal weight</span></div><div class="c-row"><span class="c-side">2% HICP, symmetric</span><span class="c-lab">Inflation target</span><span class="c-side">2% PCE, longer run</span></div><div class="c-row"><span class="c-side">21 votes, governors rotate monthly</span><span class="c-lab">Who votes</span><span class="c-side">12 voters, rotate yearly</span></div></div>
+<div class="table-wrap"><table><tr><th></th><th>European Central Bank</th><th>US Federal Reserve</th></tr><tr><td><strong>Legal mandate</strong></td><td>Price stability first (Art. 127 TFEU); supports EU policies</td><td>Dual mandate: maximum employment + stable prices, weighted equally (Federal Reserve Act)</td></tr><tr><td><strong>Inflation target</strong></td><td>2% HICP, symmetric, medium term</td><td>2% PCE inflation, longer run</td></tr><tr><td><strong>Decision body</strong></td><td>Governing Council: 27 members, 21 votes; governors rotate monthly</td><td>FOMC: 12 voters (7 Governors, NY Fed, 4 rotating presidents); rotates yearly</td></tr><tr><td><strong>Policy rate today</strong></td><td>Deposit facility rate (DFR) <strong>2.50%</strong></td><td>Fed funds target range <strong>3.75–4.00%</strong></td></tr><tr><td><strong>Transparency</strong></td><td>Consensus: no individual votes; accounts after ≈4 weeks</td><td>Named votes + dissents (10–2 in Oct 2026); minutes after 3 weeks; quarterly dot plot</td></tr><tr><td><strong>Fiscal counterpart</strong></td><td>21 national treasuries, no common budget; spreads can diverge (TPI backstop)</td><td>One federal Treasury, one benchmark bond market</td></tr><tr><td><strong>Economies served</strong></td><td>21 countries, different growth + inflation</td><td>One country, 12 Federal Reserve districts</td></tr></table></div></section>
+<section class="dsec" id="s02"><h2>02 · Economies</h2><svg class="chart tilemap" role="img" viewbox="0 0 806 508"><g class="tile non" data-big="0" data-code="SE" data-euro="0" data-name="Sweden"><title>Sweden</title><rect height="64" rx="10" width="92" x="510" y="0"></rect><text text-anchor="middle" x="556.0" y="38.0">SE</text></g><g class="tile euro" data-big="0" data-code="FI" data-euro="1" data-name="Finland"><title>Finland</title><rect height="64" rx="10" width="92" x="612" y="0"></rect><text text-anchor="middle" x="658.0" y="38.0">FI</text></g><g class="tile euro" data-big="0" data-code="EE" data-euro="1" data-name="Estonia"><title>Estonia</title><rect height="64" rx="10" width="92" x="714" y="0"></rect><text text-anchor="middle" x="760.0" y="38.0">EE</text></g><g class="tile euro" data-big="0" data-code="IE" data-euro="1" data-name="Ireland"><title>Ireland</title><rect height="64" rx="10" width="92" x="102" y="74"></rect><text text-anchor="middle" x="148.0" y="112.0">IE</text></g><g class="tile non" data-big="0" data-code="DK" data-euro="0" data-name="Denmark"><title>Denmark</title><rect height="64" rx="10" width="92" x="408" y="74"></rect><text text-anchor="middle" x="454.0" y="112.0">DK</text></g><g class="tile euro" data-big="0" data-code="LV" data-euro="1" data-name="Latvia"><title>Latvia</title><rect height="64" rx="10" width="92" x="714" y="74"></rect><text text-anchor="middle" x="760.0" y="112.0">LV</text></g><g class="tile euro" data-big="0" data-code="NL" data-euro="1" data-name="Netherlands"><title>Netherlands</title><rect height="64" rx="10" width="92" x="306" y="148"></rect><text text-anchor="middle" x="352.0" y="186.0">NL</text></g><g class="tile big" data-big="1" data-code="DE" data-euro="1" data-hicp="2.8" data-name="Germany"><title>Germany</title><rect height="64" rx="10" width="92" x="408" y="148"></rect><text text-anchor="middle" x="454.0" y="186.0">DE</text><polygon class="star-marker" points="486.0,155.0 487.9,159.5 492.7,159.8 489.0,163.0 490.1,167.7 486.0,165.2 481.9,167.7 483.0,163.0 479.3,159.8 484.1,159.5"></polygon></g><g class="tile non" data-big="0" data-code="PL" data-euro="0" data-name="Poland"><title>Poland</title><rect height="64" rx="10" width="92" x="510" y="148"></rect><text text-anchor="middle" x="556.0" y="186.0">PL</text></g><g class="tile euro" data-big="0" data-code="LT" data-euro="1" data-name="Lithuania"><title>Lithuania</title><rect height="64" rx="10" width="92" x="612" y="148"></rect><text text-anchor="middle" x="658.0" y="186.0">LT</text></g><g class="tile euro" data-big="0" data-code="BE" data-euro="1" data-name="Belgium"><title>Belgium</title><rect height="64" rx="10" width="92" x="204" y="222"></rect><text text-anchor="middle" x="250.0" y="260.0">BE</text></g><g class="tile euro" data-big="0" data-code="LU" data-euro="1" data-name="Luxembourg"><title>Luxembourg</title><rect height="64" rx="10" width="92" x="306" y="222"></rect><text text-anchor="middle" x="352.0" y="260.0">LU</text></g><g class="tile non" data-big="0" data-code="CZ" data-euro="0" data-name="Czechia"><title>Czechia</title><rect height="64" rx="10" width="92" x="408" y="222"></rect><text text-anchor="middle" x="454.0" y="260.0">CZ</text></g><g class="tile euro" data-big="0" data-code="SK" data-euro="1" data-name="Slovakia"><title>Slovakia</title><rect height="64" rx="10" width="92" x="510" y="222"></rect><text text-anchor="middle" x="556.0" y="260.0">SK</text></g><g class="tile big" data-big="1" data-code="FR" data-end="low" data-euro="1" data-gdp="–0.1" data-name="France"><title>France</title><rect height="64" rx="10" width="92" x="204" y="296"></rect><text text-anchor="middle" x="250.0" y="334.0">FR</text><polygon class="star-marker" points="282.0,303.0 283.9,307.5 288.7,307.8 285.0,311.0 286.1,315.7 282.0,313.1 277.9,315.7 279.0,311.0 275.3,307.8 280.1,307.5"></polygon></g><g class="tile euro" data-big="0" data-code="AT" data-euro="1" data-name="Austria"><title>Austria</title><rect height="64" rx="10" width="92" x="408" y="296"></rect><text text-anchor="middle" x="454.0" y="334.0">AT</text></g><g class="tile non" data-big="0" data-code="HU" data-euro="0" data-name="Hungary"><title>Hungary</title><rect height="64" rx="10" width="92" x="510" y="296"></rect><text text-anchor="middle" x="556.0" y="334.0">HU</text></g><g class="tile non" data-big="0" data-code="RO" data-euro="0" data-name="Romania"><title>Romania</title><rect height="64" rx="10" width="92" x="612" y="296"></rect><text text-anchor="middle" x="658.0" y="334.0">RO</text></g><g class="tile euro" data-big="0" data-code="PT" data-euro="1" data-name="Portugal"><title>Portugal</title><rect height="64" rx="10" width="92" x="102" y="370"></rect><text text-anchor="middle" x="148.0" y="408.0">PT</text></g><g class="tile big" data-big="1" data-code="ES" data-end="high" data-euro="1" data-gdp="+0.6" data-name="Spain"><title>Spain</title><rect height="64" rx="10" width="92" x="204" y="370"></rect><text text-anchor="middle" x="250.0" y="408.0">ES</text><polygon class="star-marker" points="282.0,377.0 283.9,381.5 288.7,381.8 285.0,385.0 286.1,389.7 282.0,387.1 277.9,389.7 279.0,385.0 275.3,381.8 280.1,381.5"></polygon></g><g class="tile big" data-big="1" data-code="IT" data-euro="1" data-hicp="5.6" data-name="Italy"><title>Italy</title><rect height="64" rx="10" width="92" x="306" y="370"></rect><text text-anchor="middle" x="352.0" y="408.0">IT</text><polygon class="star-marker" points="384.0,377.0 385.9,381.5 390.7,381.8 387.0,385.0 388.1,389.7 384.0,387.1 379.9,389.7 381.0,385.0 377.3,381.8 382.1,381.5"></polygon></g><g class="tile euro" data-big="0" data-code="SI" data-euro="1" data-name="Slovenia"><title>Slovenia</title><rect height="64" rx="10" width="92" x="408" y="370"></rect><text text-anchor="middle" x="454.0" y="408.0">SI</text></g><g class="tile euro" data-big="0" data-code="HR" data-euro="1" data-name="Croatia"><title>Croatia</title><rect height="64" rx="10" width="92" x="510" y="370"></rect><text text-anchor="middle" x="556.0" y="408.0">HR</text></g><g class="tile euro" data-big="0" data-code="BG" data-euro="1" data-name="Bulgaria"><title>Bulgaria</title><rect height="64" rx="10" width="92" x="612" y="370"></rect><text text-anchor="middle" x="658.0" y="408.0">BG</text></g><g class="tile euro" data-big="0" data-code="MT" data-euro="1" data-name="Malta"><title>Malta</title><rect height="64" rx="10" width="92" x="306" y="444"></rect><text text-anchor="middle" x="352.0" y="482.0">MT</text></g><g class="tile euro" data-big="0" data-code="GR" data-euro="1" data-name="Greece"><title>Greece</title><rect height="64" rx="10" width="92" x="612" y="444"></rect><text text-anchor="middle" x="658.0" y="482.0">GR</text></g><g class="tile euro" data-big="0" data-code="CY" data-euro="1" data-name="Cyprus"><title>Cyprus</title><rect height="64" rx="10" width="92" x="714" y="444"></rect><text text-anchor="middle" x="760.0" y="482.0">CY</text></g></svg>
+<div class="kpis support compact"><div class="kpi"><div class="v">–0.1% → +0.6%</div><div class="k">Q3 GDP · FR → ES</div></div><div class="kpi"><div class="v">2.8% → 5.6%</div><div class="k">HICP Oct · DE → IT</div></div><div class="kpi"><div class="v">21 / 27</div><div class="k">EU members in the euro</div></div></div></section>
+<section class="dsec" id="s03"><h2>03 · Conditions</h2><div class="kpis hero-kpis">
+<div class="kpi"><div class="v" data-dec="1" data-suf="%" data-to="3.7">3.7%</div><div class="k">Headline HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v" data-dec="1" data-suf="%" data-to="2.4">2.4%</div><div class="k">Core HICP, Nov 2026 flash</div></div><div class="kpi"><div class="v" data-dec="2" data-suf="%" data-to="2.5">2.50%</div><div class="k">Deposit facility rate today</div></div><div class="kpi"><div class="v" data-dec="1" data-suf="%" data-to="6.6">6.6%</div><div class="k">Unemployment, Oct 2026</div></div>
+</div>
+<div class="cards demote">
+<div class="card"><h4>1 · Policy is not yet restrictive</h4><p class="big">Real DFR ≈ <span data-dec="1" data-pre="–" data-suf="%" data-to="0.8">–0.8%</span> → 0.0%</p><p>At or below neutral — with inflation at <b>2× target</b>.</p></div>
+<div class="card"><h4>2 · Expectations are drifting</h4><p class="big">5-yr consumer Eπ = <span data-dec="1" data-suf="%" data-to="2.5">2.5%</span></p><p>SPF second-round effects for 2027 <b>more than doubled</b>.</p></div>
+<div class="card"><h4>3 · Room to act gradually</h4><p class="big">Wages steady ≈ <span data-dec="1" data-suf="%" data-to="2.6">2.6%</span></p><p>Labour market cooling <span class="fx">→</span> <b>25 bp, not 50</b>.</p></div>
+</div></section>
+<section class="dsec" id="s04"><h2>04 · Dashboard</h2><svg class="chart" id="chartHicp" role="img" viewbox="0 0 760 300"><line class="grid" x1="58" x2="716" y1="258.0" y2="258.0"></line><text class="axis-lab" text-anchor="end" x="50" y="262.0">0</text><line class="grid" x1="58" x2="716" y1="210.0" y2="210.0"></line><text class="axis-lab" text-anchor="end" x="50" y="214.0">1</text><line class="grid" x1="58" x2="716" y1="162.0" y2="162.0"></line><text class="axis-lab" text-anchor="end" x="50" y="166.0">2</text><line class="grid" x1="58" x2="716" y1="114.0" y2="114.0"></line><text class="axis-lab" text-anchor="end" x="50" y="118.0">3</text><line class="grid" x1="58" x2="716" y1="66.0" y2="66.0"></line><text class="axis-lab" text-anchor="end" x="50" y="70.0">4</text><line class="grid" x1="58" x2="716" y1="18.0" y2="18.0"></line><text class="axis-lab" text-anchor="end" x="50" y="22.0">5</text><line class="target-line" pathlength="1" x1="58" x2="716" y1="162.0" y2="162.0"></line><text class="target-lab" text-anchor="end" x="716" y="156.0">2% target</text><polyline class="line series-main" fill="none" pathlength="1" points="58.0,138.0 89.3,147.6 120.7,152.4 152.0,152.4 183.3,166.8 214.7,162.0 246.0,162.0 277.3,162.0 308.7,152.4 340.0,157.2 371.3,157.2 402.7,166.8 434.0,176.4 465.3,166.8 496.7,133.2 528.0,114.0 559.3,104.4 590.7,123.6 622.0,118.8 653.3,104.4 684.7,75.6 716.0,66.0"></polyline><text class="axis-lab" text-anchor="middle" x="58.0" y="284">J25</text><text class="axis-lab" text-anchor="middle" x="152.0" y="284">A</text><text class="axis-lab" text-anchor="middle" x="246.0" y="284">J</text><text class="axis-lab" text-anchor="middle" x="340.0" y="284">O</text><text class="axis-lab" text-anchor="middle" x="434.0" y="284">J26</text><text class="axis-lab" text-anchor="middle" x="528.0" y="284">A</text><text class="axis-lab" text-anchor="middle" x="622.0" y="284">J</text><text class="axis-lab" text-anchor="middle" x="716.0" y="284">O</text><circle class="point" cx="716.0" cy="66.0" r="4"></circle><text class="val-lab" text-anchor="end" x="712.0" y="50.0">Oct 4.0</text><polygon class="star-marker" points="747.3,70.4 750.0,76.8 756.8,77.3 751.6,81.8 753.2,88.5 747.3,84.9 741.5,88.5 743.1,81.8 737.8,77.3 744.7,76.8"></polygon><text class="val-lab gold-lab" text-anchor="end" x="754.0" y="108.0">Nov flash 3.7</text></svg>
+<div class="kpis support"><div class="kpi"><div class="v" data-dec="1" data-suf="%" data-to="3.7">3.7%</div><div class="k">Headline HICP · Nov 2026 flash</div></div><div class="kpi"><div class="v" data-dec="1" data-suf="%" data-to="2.4">2.4%</div><div class="k">Core HICP · Nov 2026 flash</div></div><div class="kpi"><div class="v" data-dec="1" data-pre="+" data-suf="%" data-to="21.0">+21.0%</div><div class="k">Energy HICP · Oct 2026</div></div></div>
+<div class="table-wrap"><table class="demote"><tr><th>Indicator</th><th class="num">Latest</th><th class="num">Period</th><th class="num">Prior</th><th class="num">Signal</th></tr><tr><td>Real GDP, q/q</td><td class="num">+0.4%</td><td class="num">Q3 2026</td><td class="num">+0.6%</td><td class="num">Expansion, slowing</td></tr><tr class="hlrow"><td>Headline HICP, y/y</td><td class="num hl">4.0%</td><td class="num">Oct 2026</td><td class="num">3.8%</td><td class="num">↑ Inflationary</td></tr><tr class="hlrow"><td>Core HICP (ex energy, food)</td><td class="num hl">2.6%</td><td class="num">Oct 2026</td><td class="num">2.5%</td><td class="num">Slightly above target</td></tr><tr><td>Services HICP</td><td class="num">3.3%</td><td class="num">Oct 2026</td><td class="num">3.2%</td><td class="num">Sticky</td></tr><tr class="hlrow"><td>Energy HICP</td><td class="num">21.0%</td><td class="num">Oct 2026</td><td class="num">18.9%</td><td class="num">↑↑ Supply shock</td></tr><tr><td>Unemployment rate</td><td class="num">6.6%</td><td class="num">Oct 2026</td><td class="num">6.5% (Sep)</td><td class="num">↑ Softening</td></tr><tr><td>Compensation per employee</td><td class="num">3.3%</td><td class="num">Q2 2026</td><td class="num">3.6%</td><td class="num">↓ Moderating</td></tr><tr><td>Consumer confidence</td><td class="num">–17.9</td><td class="num">Oct 2026</td><td class="num">–16.8</td><td class="num">↓ Weak demand</td></tr><tr><td>Composite / mfg / services PMI</td><td class="num">51.7 / 52.9 / 51.2</td><td class="num">Nov 2026 (flash)</td><td class="num">51.7</td><td class="num">Expansion</td></tr><tr><td>Lending to firms, y/y</td><td class="num">4.2%</td><td class="num">Sep 2026</td><td class="num">4.4% (Jul)</td><td class="num">↓ Credit tightening</td></tr><tr><td>Output gap (team estimate)</td><td class="num">≈ –0.5%</td><td class="num">Q3 2026</td><td class="num">—</td><td class="num">Mild slack</td></tr></table></div>
+<div class="table-wrap"><table class="demote"><tr><th>Big four</th><th class="num">GDP Q3 q/q</th><th class="num">HICP Oct</th><th class="num">PMI Nov</th></tr><tr><td>Germany</td><td class="num">+0.2%</td><td class="num">2.8%*</td><td class="num">55.0</td></tr><tr><td>France</td><td class="num">–0.1%</td><td class="num">3.8%</td><td class="num">46.2</td></tr><tr><td>Italy</td><td class="num">0.0%</td><td class="num">5.6%</td><td class="num">n/a</td></tr><tr><td>Spain</td><td class="num">+0.6%</td><td class="num">4.9%</td><td class="num">n/a</td></tr></table></div></section>
+<section class="dsec" id="s05"><h2>05 · Markets</h2><svg class="chart" id="chartPol" role="img" viewbox="0 0 760 300"><line class="grid" x1="58" x2="716" y1="234.0" y2="234.0"></line><text class="axis-lab" text-anchor="end" x="50" y="238.0">0</text><line class="grid" x1="58" x2="716" y1="162.0" y2="162.0"></line><text class="axis-lab" text-anchor="end" x="50" y="166.0">3</text><line class="grid" x1="58" x2="716" y1="90.0" y2="90.0"></line><text class="axis-lab" text-anchor="end" x="50" y="94.0">6</text><line class="grid" x1="58" x2="716" y1="18.0" y2="18.0"></line><text class="axis-lab" text-anchor="end" x="50" y="22.0">9</text><polyline class="line series-gold" fill="none" pathlength="1" points="58.0,205.2 152.0,226.8 246.0,171.6 340.0,32.4 434.0,104.4 528.0,176.4 622.0,183.6 716.0,162.0"></polyline><text class="axis-lab" text-anchor="middle" x="58.0" y="284">2019</text><text class="axis-lab" text-anchor="middle" x="152.0" y="284">2020</text><text class="axis-lab" text-anchor="middle" x="246.0" y="284">2021</text><text class="axis-lab" text-anchor="middle" x="340.0" y="284">2022</text><text class="axis-lab" text-anchor="middle" x="434.0" y="284">2023</text><text class="axis-lab" text-anchor="middle" x="528.0" y="284">2024</text><text class="axis-lab" text-anchor="middle" x="622.0" y="284">2025</text><text class="axis-lab" text-anchor="middle" x="716.0" y="284">2026</text><circle class="point" cx="716.0" cy="162.0" r="4"></circle><text class="val-lab" text-anchor="end" x="710.0" y="152.0">HICP 3.0</text></svg>
+<svg class="chart" role="img" viewbox="0 0 760 190"><text class="chart-lab" text-anchor="end" x="86" y="37">France</text><rect class="bar bar-gold" height="28" rx="4" width="446" x="96" y="18"></rect><text class="val-lab" x="552" y="37">4.75</text><text class="chart-lab" text-anchor="end" x="86" y="93">Italy</text><rect class="bar bar-steel" height="28" rx="4" width="415" x="96" y="74"></rect><text class="val-lab" x="521" y="93">4.42</text><text class="chart-lab" text-anchor="end" x="86" y="149">Germany</text><rect class="bar bar-ink" height="28" rx="4" width="303" x="96" y="130"></rect><text class="val-lab" x="409" y="149">3.22</text></svg></section>
+<section class="dsec" id="s06"><h2>06 · Shocks</h2><div class="cards">
+<div class="card hero-card"><h4>Energy</h4><p class="big">Brent ≈ $91–96</p><p>Up <span data-pre="≈" data-suf="%" data-to="50">≈50%</span> y/y · gas prices tripled since the conflict began (<span data-pre="≈€" data-suf="/MWh" data-to="97">≈€97/MWh</span>, late Oct)</p><div aria-hidden="true" class="brent-bars"><div class="bb bb-lo"><span class="bb-v">$71</span><span class="bb-track"><i></i></span><span class="bb-c">Before the shock</span></div><div class="bb bb-hi"><span class="bb-v">$92</span><span class="bb-track"><i></i></span><span class="bb-c">Late Oct</span></div></div><p><span class="tag">AD–AS: SRAS ← left: π ↑, Y ↓</span></p></div>
+<div class="card support"><h4>US Federal Reserve</h4><p class="big"><span data-dec="2" data-to="3.75">3.75</span>–<span data-dec="2" data-suf="%" data-to="4.00">4.00%</span></p><p>Hiked Sep 2026, held Oct (10–2, two dissents for a hike) · US 10-yr ≈5%</p><p><span class="tag">AD–AS: global yields ↑; euro weaker</span></p></div>
+<div class="card support"><h4>Exchange rate</h4><p class="big">EUR/USD <span data-dec="2" data-pre="≈" data-to="1.10">≈1.10</span></p><p>Euro <span data-dec="1" data-pre="–" data-suf="%" data-to="4.0">–4.0%</span> vs USD, –2.2% effective, since September</p><p><span class="tag">AD–AS: imported inflation ↑; net exports ↑</span></p></div>
+</div>
+<div class="data-card"><div class="cards"><div class="card"><h4>US and China growth</h4><p class="big">US +0.8% q/q · CN 4.5%</p><p>Q3 2026 · China export-driven, consumption weak</p><p><span class="tag">AD–AS: external demand steady</span></p></div><div class="card"><h4>Trade and tariffs</h4><p class="big">Lower than feared</p><p>Tariffs below initial announcements · AI-related trade growing</p><p><span class="tag">AD–AS: modest AD support</span></p></div><div class="card"><h4>Fiscal policy</h4><p class="big">Loose now → tight 2027–28</p><p>Defence + German infrastructure now; consolidation later</p><p><span class="tag">AD–AS: AD ↑ now, drag later</span></p></div></div><p class="src">Sources: CNBC/ICE Brent, 25–26 Nov 2026; Trading Economics (Brent y/y); ECB account of Oct 2026 meeting (gas, EUR, fiscal, tariffs); Federal Reserve FOMC statements, 16 Sep and 28 Oct 2026; Eurostat (US Q3 GDP); China NBS, 19 Oct 2026; FinScans (EUR/USD 1.098, 23 Nov 2026).</p></div></section>
+<section class="dsec" id="s07"><h2>07 · Forecast</h2><div class="hero-nums"><div class="hn-lab">Team base case · 2027</div><div class="hn-row"><div class="hn"><div class="v" data-dec="1" data-suf="%" data-to="2.7">2.7%</div><div class="k">Headline HICP</div></div><div class="hn"><div class="v" data-dec="1" data-suf="%" data-to="1.1">1.1%</div><div class="k">Real GDP</div></div><div class="hn"><div class="v" data-dec="1" data-suf="%" data-to="2.6">2.6%</div><div class="k">Core HICP</div></div><div class="hn"><div class="v" data-dec="2" data-suf="%" data-to="2.75">2.75%</div><div class="k">DFR end-2027</div></div></div></div>
+<div class="scen-arrows support"><div class="sa"><span class="sa-tag">Base ≈55%</span>+25 bp in Dec, then hold <span class="fx">→</span> HICP peaks ≈4% <span class="fx">→</span> ≈2.7% end-2027</div><div class="sa"><span class="sa-tag">Upside ≈20%</span>hold at 2.75%, cuts possible late 2027 <span class="fx">→</span> HICP <span class="fx">→</span> ≈2%</div><div class="sa"><span class="sa-tag">Downside ≈25%</span>hike only if expectations de-anchor <span class="fx">→</span> HICP 4.5%+</div></div>
+<div class="table-wrap"><table class="demote"><tr><th>2027 (annual %)</th><th class="num">ECB staff Sep 26</th><th class="num">EC Nov 26</th><th class="num">SPF Q4 26</th><th class="num">Team base</th></tr><tr><td>Real GDP</td><td class="num">1.4</td><td class="num">1.2</td><td class="num">1.3</td><td class="num">1.1</td></tr><tr class="hlrow"><td>Headline HICP</td><td class="num">2.5</td><td class="num">3.1</td><td class="num">2.6</td><td class="num hl">2.7</td></tr><tr><td>Core HICP</td><td class="num">2.6</td><td class="num">—</td><td class="num">2.5</td><td class="num">2.6</td></tr><tr><td>Unemployment</td><td class="num">6.1</td><td class="num">6.5</td><td class="num">6.3</td><td class="num">6.5</td></tr><tr><td>Negotiated wages</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">≈2.7</td></tr><tr><td>Private consumption</td><td class="num">1.0</td><td class="num">—</td><td class="num">—</td><td class="num">0.8</td></tr><tr><td>Total investment</td><td class="num">2.0</td><td class="num">—</td><td class="num">—</td><td class="num">1.5</td></tr><tr><td>Brent ($/bbl)</td><td class="num">78</td><td class="num">&gt;100 Oct</td><td class="num">—</td><td class="num">85–95</td></tr><tr class="hlrow"><td>DFR, end-2027</td><td class="num">Mkt ≈3.0</td><td class="num">—</td><td class="num">—</td><td class="num">2.75</td></tr></table></div></section>
+<section class="dsec" id="s08"><h2>08 · AD–AS</h2><svg class="chart" role="img" viewbox="0 0 720 340">
+<line class="axis" x1="90" x2="90" y1="20" y2="290"></line><line class="axis" x1="90" x2="680" y1="290" y2="290"></line>
+<text class="chart-lab" x="46" y="34">Price level (π)</text><text class="chart-lab" x="586" y="314">Real GDP (Y)</text>
+<line class="lras" pathlength="1" x1="430" x2="430" y1="30" y2="290"></line><text class="axis-lab" x="438" y="158">LRAS</text>
+<line class="sras0" pathlength="1" x1="180" x2="520" y1="250" y2="60"></line><text class="val-lab steel-lab" x="524" y="62">SRAS₀</text>
+<line class="sras1" pathlength="1" x1="120" x2="460" y1="250" y2="60"></line><text class="val-lab gold-lab" text-anchor="end" x="424" y="48">SRAS₁ (energy shock)</text>
+<line class="adline" pathlength="1" x1="200" x2="560" y1="60" y2="260"></line><text class="val-lab" x="564" y="262">AD</text>
+<line class="ad1" pathlength="1" x1="170" x2="530" y1="60" y2="260"></line><text class="axis-lab" x="452" y="284">AD₁ (after +25 bp)</text>
+<circle class="point" cx="392" cy="128" r="4.5"></circle><text class="chart-lab" x="402" y="122">E₀</text>
+<circle class="point gold-fill" cx="352" cy="130" r="4.5"></circle><text class="val-lab gold-lab" x="312" y="122">E₁</text>
+<text class="axis-lab" x="120" y="316">Stylised diagram by the team. SRAS shifts left on the energy shock;<tspan dy="15" x="120">a 25 bp hike shifts AD slightly left, leaning against second-round effects.</tspan></text>
+</svg></section>
+<section class="dsec" id="s09"><h2>09 · Phillips</h2><svg class="chart" id="chartUnemp" role="img" viewbox="0 0 760 300"><line class="grid" x1="58" x2="716" y1="210.0" y2="210.0"></line><text class="axis-lab" text-anchor="end" x="50" y="214.0">6</text><line class="grid" x1="58" x2="716" y1="150.0" y2="150.0"></line><text class="axis-lab" text-anchor="end" x="50" y="154.0">6.25</text><line class="grid" x1="58" x2="716" y1="90.0" y2="90.0"></line><text class="axis-lab" text-anchor="end" x="50" y="94.0">6.5</text><line class="grid" x1="58" x2="716" y1="30.0" y2="30.0"></line><text class="axis-lab" text-anchor="end" x="50" y="34.0">6.75</text><polyline class="line series-main" fill="none" pathlength="1" points="58.0,186.0 152.0,138.0 246.0,162.0 340.0,138.0 434.0,114.0 528.0,114.0 622.0,90.0 716.0,66.0"></polyline><text class="axis-lab" text-anchor="middle" x="58.0" y="284">Jan 26</text><text class="axis-lab" text-anchor="middle" x="152.0" y="284">Apr</text><text class="axis-lab" text-anchor="middle" x="246.0" y="284">May</text><text class="axis-lab" text-anchor="middle" x="340.0" y="284">Jun</text><text class="axis-lab" text-anchor="middle" x="434.0" y="284">Jul</text><text class="axis-lab" text-anchor="middle" x="528.0" y="284">Aug</text><text class="axis-lab" text-anchor="middle" x="622.0" y="284">Sep</text><text class="axis-lab" text-anchor="middle" x="716.0" y="284">Oct</text><circle class="point" cx="716.0" cy="66.0" r="4"></circle><text class="val-lab" text-anchor="end" x="710.0" y="56.0">Oct 6.6</text></svg>
+<svg class="chart" id="chartWage" role="img" viewbox="0 0 760 300"><line class="grid" x1="58" x2="716" y1="244.0" y2="244.0"></line><text class="axis-lab" text-anchor="end" x="50" y="248.0">0</text><line class="grid" x1="58" x2="716" y1="133.0" y2="133.0"></line><text class="axis-lab" text-anchor="end" x="50" y="137.0">2</text><line class="grid" x1="58" x2="716" y1="22.0" y2="22.0"></line><text class="axis-lab" text-anchor="end" x="50" y="26.0">4</text><rect class="bar bar-steel" height="199.8" rx="4" width="86.0" x="97.2" y="44.2"></rect><text class="val-lab" text-anchor="middle" x="140.2" y="36.2">3.6%</text><text class="axis-lab" text-anchor="middle" x="140.2" y="266">Comp/employee Q1</text><text class="axis-lab" text-anchor="middle" x="140.2" y="280">26</text><rect class="bar bar-steel" height="183.1" rx="4" width="86.0" x="261.8" y="60.9"></rect><text class="val-lab" text-anchor="middle" x="304.8" y="52.9">3.3%</text><text class="axis-lab" text-anchor="middle" x="304.8" y="266">Comp/employee Q2</text><text class="axis-lab" text-anchor="middle" x="304.8" y="280">26</text><rect class="bar bar-gold" height="147.1" rx="4" width="86.0" x="426.2" y="96.9"></rect><text class="val-lab" text-anchor="middle" x="469.2" y="88.9">2.65%</text><text class="axis-lab" text-anchor="middle" x="469.2" y="266">Wage tracker H2</text><text class="axis-lab" text-anchor="middle" x="469.2" y="280">26</text><rect class="bar bar-gold" height="144.3" rx="4" width="86.0" x="590.8" y="99.7"></rect><text class="val-lab" text-anchor="middle" x="633.8" y="91.7">2.6%</text><text class="axis-lab" text-anchor="middle" x="633.8" y="266">Wage tracker</text><text class="axis-lab" text-anchor="middle" x="633.8" y="280">2027 Q1–Q3</text></svg></section>
+<section class="dsec" id="s10"><h2>10 · Taylor</h2><svg class="chart" role="img" viewbox="0 0 760 300"><line class="grid" x1="58" x2="716" y1="244.0" y2="244.0"></line><text class="axis-lab" text-anchor="end" x="50" y="248.0">0</text><line class="grid" x1="58" x2="716" y1="133.0" y2="133.0"></line><text class="axis-lab" text-anchor="end" x="50" y="137.0">2.75</text><line class="grid" x1="58" x2="716" y1="22.0" y2="22.0"></line><text class="axis-lab" text-anchor="end" x="50" y="26.0">5.5</text><rect class="bar bar-steel" height="201.8" rx="4" width="72.4" x="87.6" y="42.2"></rect><text class="val-lab" text-anchor="middle" x="123.8" y="34.2">5%</text><text class="axis-lab" text-anchor="middle" x="123.8" y="266">Headline π</text><rect class="bar bar-gold" height="117.1" rx="4" width="72.4" x="219.2" y="126.9"></rect><text class="val-lab" text-anchor="middle" x="255.4" y="118.9">2.9%</text><text class="axis-lab" text-anchor="middle" x="255.4" y="266">Core π</text><rect class="bar bar-gold" height="111.0" rx="4" width="72.4" x="350.8" y="133.0"></rect><text class="val-lab" text-anchor="middle" x="387.0" y="125.0">2.75%</text><text class="axis-lab" text-anchor="middle" x="387.0" y="266">Forecast π</text><text class="axis-lab" text-anchor="middle" x="387.0" y="280">(2027)</text><rect class="bar bar-ink" height="100.9" rx="4" width="72.4" x="482.4" y="143.1"></rect><text class="val-lab" text-anchor="middle" x="518.6" y="135.1">2.5%</text><text class="axis-lab" text-anchor="middle" x="518.6" y="266">Current DFR</text><rect class="bar bar-gold" height="111.0" rx="4" width="72.4" x="614.0" y="133.0"></rect><text class="val-lab" text-anchor="middle" x="650.2" y="125.0">2.75%</text><text class="axis-lab" text-anchor="middle" x="650.2" y="266">Recommended</text></svg>
+<div class="table-wrap"><table class="demote"><tr><th>Input</th><th class="num">Value</th><th>Basis</th></tr>
+<tr><td><strong>r*</strong> (real neutral)</td><td class="num">0.25%</td><td>Staff nominal neutral 1.75–2.50% − 2% target</td></tr>
+<tr><td><strong>Output gap</strong></td><td class="num">–0.5%</td><td>U 6.6% (Oct 2026) vs ≈6.1% longer-run (SPF); GDP near potential</td></tr>
+<tr><td><strong>π</strong></td><td class="num">4.0 / 2.6 / 2.5</td><td>Headline / core / staff 2027 forecast</td></tr>
+</table></div>
+<div class="table-wrap"><table class="demote"><tr><th>r* \ gap</th><th class="num">0.0</th><th class="num">–0.5</th><th class="num">–1.0</th></tr><tr><td>r* 0.00</td><td class="num">2.90</td><td class="num">2.65</td><td class="num">2.40</td></tr><tr><td>r* 0.25</td><td class="num">3.15</td><td class="num hl">2.90</td><td class="num">2.65</td></tr><tr><td>r* 0.50</td><td class="num">3.40</td><td class="num">3.15</td><td class="num">2.90</td></tr></table></div>
+<div class="table-wrap"><table class="demote"><tr><th>Real DFR = 2.50 − Eπ</th><th class="num">Eπ</th><th class="num">Real rate</th></tr><tr><td>Staff 2027 HICP</td><td class="num">2.5</td><td class="num">0.00%</td></tr><tr><td>SPF 2027 HICP</td><td class="num">2.6</td><td class="num">–0.10%</td></tr><tr><td>Market-implied 2027</td><td class="num">3.3</td><td class="num">–0.80%</td></tr></table></div></section>
+<section class="dsec" id="s11"><h2>11 · Inputs</h2><div class="bigrows"><div class="brow"><span class="b-lab">Core HICP<small>Oct 2026</small></span><span class="b-arrow">→</span><span class="b-val" data-dec="2" data-suf="%" data-to="2.90">2.90%</span><span class="b-delta">+40 bp vs DFR</span></div><div class="brow"><span class="b-lab">Staff forecast<small>2027 HICP</small></span><span class="b-arrow">→</span><span class="b-val" data-dec="2" data-suf="%" data-to="2.75">2.75%</span><span class="b-delta">+25 bp vs DFR</span></div><div class="brow"><span class="b-lab">SPF<small>2027 HICP</small></span><span class="b-arrow">→</span><span class="b-val" data-dec="2" data-suf="%" data-to="2.90">2.90%</span><span class="b-delta">+40 bp vs DFR</span></div><div class="brow brow-sm"><span class="b-lab">Inertial rule<small>0.7 × 2.50 + 0.3 × 2.90</small></span><span class="b-arrow">→</span><span class="b-val" data-dec="2" data-suf="%" data-to="2.62">2.62%</span><span class="b-delta">+12 bp vs DFR</span></div></div>
+<div class="table-wrap"><table class="demote"><tr><th>Variant</th><th class="num">r*</th><th class="num">π</th><th class="num">0.5(π – 2)</th><th class="num">0.5 × gap</th><th class="num">Implied i</th><th class="num">vs DFR 2.50%</th></tr><tr><td>Headline HICP (Oct 2026)</td><td class="num">0.25</td><td class="num">4.00</td><td class="num">1.00</td><td class="num">–0.25</td><td class="num">5.00</td><td class="num">+250 bp</td></tr><tr class="hlrow"><td>Core HICP (Oct 2026)</td><td class="num">0.25</td><td class="num">2.60</td><td class="num">0.30</td><td class="num">–0.25</td><td class="num hl">2.90</td><td class="num">+40 bp</td></tr><tr class="hlrow"><td>Staff forecast 2027 HICP</td><td class="num">0.25</td><td class="num">2.50</td><td class="num">0.25</td><td class="num">–0.25</td><td class="num hl">2.75</td><td class="num">+25 bp</td></tr><tr class="hlrow"><td>SPF 2027 HICP</td><td class="num">0.25</td><td class="num">2.60</td><td class="num">0.30</td><td class="num">–0.25</td><td class="num hl">2.90</td><td class="num">+40 bp</td></tr><tr><td>EC Nov 2027 HICP</td><td class="num">0.25</td><td class="num">3.10</td><td class="num">0.55</td><td class="num">–0.25</td><td class="num">3.65</td><td class="num">+115 bp</td></tr><tr><td>Inertial rule: 0.7 × 2.50 + 0.3 × 2.90</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">2.62</td><td class="num">+12 bp</td></tr></table></div>
+<div class="table-wrap"><table class="demote"><tr><th>Input</th><th>Estimate</th></tr>
+<tr><td><strong>Neutral rate</strong></td><td>Nominal neutral ≈1.75–2.50% (ECB staff) − 2% target <span class="fx">→</span> real r* <strong>–0.25% → +0.50%</strong>; we use 0.25%, test 0–0.50%</td></tr>
+<tr><td><strong>Output gap</strong></td><td>U 6.6% (Oct 2026) vs ≈6.1% longer-run (SPF); GDP 1.3% y/y ≈ potential (≈1.2–1.3%) <span class="fx">→</span> Okun-style <strong>≈ –0.5%</strong>; test 0 → –1.0%</td></tr>
+<tr><td><strong>Why core / forecast π</strong></td><td>The rule should answer <em>persistent</em> inflation — energy at +21% y/y is a supply shock; base effects reverse it during 2027</td></tr>
+<tr><td><strong>Inertial rule</strong></td><td>Central-bank rate smoothing — also points to <strong>≈25 bp</strong> after rounding</td></tr>
+</table></div></section>
+<section class="dsec" id="s12"><h2>12 · Transmission</h2><div aria-label="Transmission chain" class="flow">
+<div class="flow-box"><strong>ECB raises DFR</strong><span>2.50% → 2.75%</span></div><div aria-hidden="true" class="flow-arrow">→</div>
+<div class="flow-box"><strong>Money markets</strong><span>€STR and Euribor reprice</span></div><div aria-hidden="true" class="flow-arrow">→</div>
+<div class="flow-box"><strong>Channels</strong><span>Bank lending · Bond yields · Exchange rate · Expectations</span></div><div aria-hidden="true" class="flow-arrow">→</div>
+<div class="flow-box"><strong>Spending</strong><span>C, I, NX</span></div><div aria-hidden="true" class="flow-arrow">→</div>
+<div class="flow-box"><strong>Aggregate demand</strong><span>and output gap</span></div><div aria-hidden="true" class="flow-arrow">→</div>
+<div class="flow-box gold-box"><strong>Inflation</strong><span>back toward 2%</span></div>
+</div>
+<div aria-label="Typical lags by channel, in months" class="lags">
+<div aria-hidden="true" class="lags-axis"><span class="lag-name"></span><div class="lag-track"><i>0</i><i>6</i><i>12</i><i>18</i><i>24 months</i></div></div>
+<div class="lags-rows">
+<div aria-hidden="true" class="lags-plot"><span class="lags-grid"></span><span class="lags-grid"></span><span class="lags-grid"></span><span class="lags-grid"></span><span class="lags-grid"></span><span class="lags-sweep"><i></i></span></div>
+<div class="lag-row"><span class="lag-name">Expectations</span><div class="lag-track"><span class="lag-dot"></span><span class="lag-lab free">Immediate</span></div></div>
+<div class="lag-row"><span class="lag-name">Exchange rate + net exports</span><div class="lag-track"><i class="lag-bar"></i><span class="lag-lab">0–6 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Bank lending</span><div class="lag-track"><i class="lag-bar"></i><span class="lag-lab">3–9 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Household consumption</span><div class="lag-track"><i class="lag-bar"></i><span class="lag-lab">6–12 months</span></div></div>
+<div class="lag-row"><span class="lag-name">Business investment</span><div class="lag-track"><i class="lag-bar"></i><span class="lag-lab">9–18 months</span></div></div>
+<div class="lag-row"><span class="lag-name">GDP and inflation</span><div class="lag-track"><i class="lag-bar"></i><span class="lag-lab">12–24 months</span></div></div>
+</div>
+</div>
+<div class="table-wrap"><table class="demote"><tr><th>Channel</th><th>Mechanism, with current data</th><th class="num">Typical lag</th></tr>
+<tr><td>Bank lending</td><td>Funding costs <span class="fx">→</span> loan rates ↑ · mortgage demand already fell · firm loan growth slowed to <strong>4.2%</strong></td><td class="num">3–9 months</td></tr>
+<tr><td>Household consumption</td><td>Saving incentive ↑ + debt service ↑ · confidence already weak at <strong>–17.9</strong></td><td class="num">6–12 months</td></tr>
+<tr><td>Business investment</td><td>Hurdle rates ↑ · partly offset by AI + defence capex</td><td class="num">9–18 months</td></tr>
+<tr><td>Exchange rate + net exports</td><td>Differential vs Fed narrows <span class="fx">→</span> euro firms <span class="fx">→</span> imported energy costs less in euros</td><td class="num">0–6 months</td></tr>
+<tr><td>Expectations</td><td>Credible tightening caps second-round effects in wage talks</td><td class="num">Immediate</td></tr>
+<tr><td>GDP and inflation</td><td>Peak effect: output after ≈1 year, inflation after 1.5–2 years</td><td class="num">12–24 months</td></tr></table></div></section>
+<section class="dsec" id="s13"><h2>13 · Risks</h2><svg class="chart riskmap" role="img" viewbox="0 0 760 380">
+<line class="grid" x1="70" x2="70" y1="34" y2="326"></line><line class="grid" x1="70" x2="690" y1="180" y2="180"></line>
+<line class="axis" x1="70" x2="690" y1="326" y2="326"></line><line class="axis" x1="70" x2="70" y1="34" y2="326"></line>
+<text class="axis-lab" text-anchor="middle" x="380" y="356">Likelihood →</text>
+<text class="axis-lab" text-anchor="middle" transform="rotate(-90 24 180)" x="24" y="180">Impact →</text>
+<g class="risk-dot inf"><circle cx="441" cy="56" r="12"></circle><text text-anchor="middle" x="441" y="60">1</text></g><g class="risk-dot inf"><circle cx="335" cy="91" r="12"></circle><text text-anchor="middle" x="335" y="95">2</text></g><g class="risk-dot inf"><circle cx="397" cy="187" r="12"></circle><text text-anchor="middle" x="397" y="191">3</text></g><g class="risk-dot inf"><circle cx="317" cy="260" r="12"></circle><text text-anchor="middle" x="317" y="264">4</text></g><g class="risk-dot inf"><circle cx="180" cy="202" r="12"></circle><text text-anchor="middle" x="180" y="206">5</text></g><g class="risk-dot gro"><circle cx="583" cy="143" r="12"></circle><text text-anchor="middle" x="583" y="147">6</text></g><g class="risk-dot gro"><circle cx="416" cy="120" r="12"></circle><text text-anchor="middle" x="416" y="124">7</text></g><g class="risk-dot gro"><circle cx="503" cy="222" r="12"></circle><text text-anchor="middle" x="503" y="226">8</text></g><g class="risk-dot gro"><circle cx="211" cy="71" r="12"></circle><text text-anchor="middle" x="211" y="75">9</text></g><g class="risk-dot gro"><circle cx="552" cy="283" r="12"></circle><text text-anchor="middle" x="552" y="287">10</text></g></svg>
+<div class="table-wrap"><table class="demote"><tr><th></th><th>Cut 25 bp</th><th>Hold at 2.50%</th><th class="hl">Hike 25 bp ★</th></tr>
+<tr><td><strong>Benefits</strong></td><td>Supports France, Italy + households; eases spreads</td><td>Keeps options open; waits for Dec projections</td><td class="hl">Policy modestly above neutral; protects credibility</td></tr>
+<tr><td><strong>Costs</strong></td><td>Real rate falls further below neutral as π hits 4%</td><td>Real rate drifts lower as expectations rise: passive easing</td><td class="hl">Adds drag on weak consumers + credit</td></tr>
+<tr><td><strong>Unintended</strong></td><td>Weaker euro → more imported inflation; de-anchoring</td><td>Markets read dovish vs 82–95% pricing</td><td class="hl">Wider sovereign spreads (TPI backstop available)</td></tr>
+<tr><td><strong>Verdict</strong></td><td>Reject</td><td>Second best</td><td class="hl"><strong>Recommend</strong></td></tr></table></div></section>
+<section class="dsec" id="s14"><h2>14 · Decision</h2><div class="rates">
+<div class="rate"><div class="k">DFR</div><div class="v">2.50 → <span data-dec="2" data-suf="%" data-to="2.75">2.75%</span></div></div>
+<div class="rate"><div class="k">MRO</div><div class="v">2.65 → <span data-dec="2" data-suf="%" data-to="2.90">2.90%</span></div></div>
+<div class="rate"><div class="k">MLF</div><div class="v">2.90 → <span data-dec="2" data-suf="%" data-to="3.15">3.15%</span></div></div>
+</div></section>
+<section class="dsec" id="sources"><h2>Sources</h2><p class="src-note">Official data: ECB · Eurostat · European Commission · Federal Reserve. Data as of 2 December 2026. Team figures are the team’s own projections.</p><ul class="src-list"><li>ECB – Account of the monetary policy meeting of 28–29 Oct 2026 (pub. 26 Nov 2026): ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html</li>
+<li>ECB – Monetary policy statement, 29 Oct 2026: ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html</li>
+<li>ECB – Key interest rates / press conference page: ecb.europa.eu/press/press_conference/html/index.en.html</li>
+<li>ECB – Staff macroeconomic projections, Sep 2026: ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html</li>
+<li>ECB – Survey of Professional Forecasters Q4 2026 (30 Oct 2026): ecb.europa.eu/press/pr/date/2026/html/ecb.pr261030~e92c3c838c.en.html</li>
+<li>ECB – Wage tracker release, 17 Jun 2026: ecb.europa.eu/press/pr/date/2026/html/ecb.pr260617~79dfc49802.en.html</li>
+<li>ECB – Executive Board terms of office: ecb.europa.eu/ecb/decisions/eb/html/executive-board-terms-of-office.en.html ; I. Schnabel speech, 30 Sep 2026</li>
+<li>Eurostat – HICP releases (Jul–Nov 2026), GDP flash Q3 2026 (30 Oct and 13 Nov), unemployment: ec.europa.eu/eurostat/web/euro-indicators</li>
+<li>European Commission – Consumer confidence, Oct 2026 (via Trading Economics); Autumn 2026 Economic Forecast (17 Nov 2026): economy-finance.ec.europa.eu</li>
+<li>Federal Reserve – FOMC statements, 16 Sep and 28 Oct 2026: federalreserve.gov</li>
+<li>China NBS – GDP Q3 2026 (19 Oct 2026): stats.gov.cn</li>
+<li>ECB explainer – Rotation of voting rights (updated 1 Jan 2026); ESM – Bulgaria joins the euro (19 Jan 2026): esm.europa.eu ; Brussels Signal – ECB neutral-rate range (Sep 2026); Euronews – national inflation, Oct 2026</li>
+<li>HCOB / S&P Global – Flash Eurozone PMI, 23 Nov 2026 (via InvestingLive, ActionForex)</li>
+<li>Markets – Brent: CNBC, 25–26 Nov 2026; ECB odds: ecb-watch.eu , rateprobability.com/ecb , WatchTower (23 Nov); Bund: Trading Economics (25 Nov); OAT/Bund: Idéal Investisseur (26 Nov); BTP: Il Sole 24 Ore (Nov 2026)</li></ul></section>
+</main>
+<footer>Charts &amp; data only — companion to the team slide deck. FNCE 6130 Fed Challenge · ECB briefing.</footer>
+</body>
+</html>
