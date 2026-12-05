@@ -670,6 +670,70 @@ figcaption{font-size:clamp(10px,1.2vh,11.5px);margin-top:3px}
 #methods .refs{font-size:clamp(9.5px,1.2vh,11.5px)}
 }
 
+/* ================================================================
+   KEYNOTE FULL-FRAME OVERRIDES — pass 2, 2026-12-05 (keynote.html only)
+   Full-frame stage: top chrome cut to 70px total, stage widened to
+   1760px, headline rule slimmed to a hairline, takeaway restyled to
+   one plain line of text. The AD-AS pattern (hero chart full width;
+   side material to a slim bottom row or into Data+) is extended to
+   scenes 02, 05, 09, 10, 13. DOM moves for 05/09/13 are verbatim
+   relocations into those scenes' existing Data+ layers — no text,
+   numbers or chart data changed anywhere.
+   ================================================================ */
+@media screen{
+/* --- chrome: top bar 44 + progress 3 + chapter bar 23 = 70px --- */
+.topbar{height:44px}
+.progress{top:44px}
+.chapbar{top:47px;height:23px}
+.scene{inset:70px 0 56px 0}
+/* --- stage: full-frame width --- */
+.scene-inner{max-width:min(1760px,97vw)}
+.cover-scene .scene-inner{max-width:min(1760px,97vw)}
+#one-rate .scene-inner{max-width:min(1760px,97vw)}
+/* --- headline: hairline rule instead of the thick gold bar --- */
+.scene-head{border-bottom:1px solid var(--line);padding-bottom:4px}
+/* --- takeaway: one plain line of text, no banner box --- */
+.takeaway{background:transparent;border:none;border-radius:0;padding:3px 2px;font-size:clamp(12.5px,1.6vh,15px)}
+/* --- 02 one rate: tile map full width; the side panel becomes a
+       slim bottom strip (toggle, readout, legends, stat chips, KPIs) --- */
+#one-rate .map-split{display:flex;flex-direction:column}
+#one-rate .map-col{flex:1 1 auto;min-height:0}
+#one-rate .map-side{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}
+#one-rate .map-readout{min-height:0}
+#one-rate .map-side .stat-list{display:flex;flex-wrap:wrap;gap:6px}
+#one-rate .map-side .stat{padding:3px 10px;gap:8px}
+#one-rate .map-side .stat-v{font-size:clamp(14px,2.2vh,19px)}
+#one-rate .map-side .kpis{flex-wrap:wrap;gap:6px}
+#one-rate .map-side .kpi{flex:0 1 auto;padding:4px 10px;display:flex;align-items:baseline;gap:8px}
+#one-rate .map-side .kpi .v{font-size:clamp(14px,2.2vh,19px)}
+#one-rate .map-side .kpi .k{margin-top:0}
+#one-rate .map-side .fillbar{flex:1 1 100px;min-width:60px}
+#one-rate .map-side .takeaway{flex:1 1 100%;margin-top:0}
+/* --- 05 financial conditions: HICP-vs-DFR chart full width;
+       rates table, odds KPI and yields chart now live in Data+ --- */
+#financial-conditions .split{grid-template-columns:1fr}
+#financial-conditions .data-card figure{flex:none}
+#financial-conditions .data-card .chart{height:auto;max-height:320px}
+#financial-conditions .data-card .kpi.solo{margin:10px 0}
+/* --- 09 Phillips: unemployment chart full width;
+       wage chart + policy callout now live in Data+ --- */
+#phillips .split{grid-template-columns:1fr}
+#phillips .data-card figure{flex:none}
+#phillips .data-card .chart{height:auto}
+#phillips .data-card .callout{margin-bottom:12px}
+/* --- 10 Taylor: chart full width on top;
+       formula callout + solo KPI become the slim bottom row --- */
+#taylor .split{display:flex;flex-direction:column}
+#taylor .split>div:nth-child(2){order:-1;flex:1 1 auto;min-height:0}
+#taylor .split>div:nth-child(1){flex:none;flex-direction:row;align-items:stretch;gap:10px}
+#taylor .split>div:nth-child(1) .callout{flex:1 1 auto}
+#taylor .split>div:nth-child(1) .kpi.solo{align-self:center}
+/* --- 13 risks: risk map full width (its legend stays under the map
+       as the chart's key); verdict + option rows now live in Data+ --- */
+#risks .split{grid-template-columns:1fr}
+#risks .data-card .hike-sum{margin-bottom:12px}
+}
+
 </style>
 <noscript><style>
 .topbar,.progress,.controls,.drawer,.scrim,.map-toggle,.scrub-layer,.chapbar,.cta-row{display:none!important}
@@ -790,13 +854,7 @@ figure{display:block}
 <figcaption>HICP inflation, annual average (%) — gold line. DFR (year-end; Nov for 2026): –0.5, –0.5, –0.5, 2.0, 4.0, 3.0, 2.0, 2.5; 2026 HICP is the ECB staff projection.</figcaption></figure>
 <div class="takeaway">Correlation ≠ causation: π fell after the 2022–23 hikes (12–24m lag) — <b>but energy + supply chains normalised at the same time.</b></div>
 </div>
-<div>
-<div class="table-wrap support"><table class="demote"><tr><th>Key ECB rates (from 16 Sep 2026)</th><th class="num">Level</th></tr><tr><td>Deposit facility (DFR)</td><td class="num">2.50%</td></tr><tr><td>Main refinancing (MRO)</td><td class="num">2.65%</td></tr><tr><td>Marginal lending (MLF)</td><td class="num">2.90%</td></tr></table></div>
-<div class="kpi solo support"><div class="v">82–95%</div><div class="k">market-implied odds of +25 bp on 17 Dec; peak DFR ≈3% by mid-2027</div></div>
-<figure><svg viewBox="0 0 760 190" role="img" class="chart"><text class="chart-lab" x="86" y="37" text-anchor="end">France</text><rect class="bar bar-gold" style="--d:0.00s" x="96" y="18" width="446" height="28" rx="4"/><text class="val-lab" x="552" y="37">4.75</text><text class="chart-lab" x="86" y="93" text-anchor="end">Italy</text><rect class="bar bar-steel" style="--d:0.10s" x="96" y="74" width="415" height="28" rx="4"/><text class="val-lab" x="521" y="93">4.42</text><text class="chart-lab" x="86" y="149" text-anchor="end">Germany</text><rect class="bar bar-ink" style="--d:0.20s" x="96" y="130" width="303" height="28" rx="4"/><text class="val-lab" x="409" y="149">3.22</text></svg>
-<figcaption>10-year sovereign yields (%), Nov 2026.</figcaption></figure>
 
-</div>
 </div>
 
 <div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="rows demote">
@@ -804,7 +862,11 @@ figure{display:block}
 <div class="row"><span class="rv">3.8% / 3.6%</span><span class="rk"><b>Loan rates: firms / mortgages</b> (Aug) · credit standards tightened in Q3, mortgage demand fell</span></div>
 <div class="row"><span class="rv">QT</span><span class="rk"><b>APP + PEPP run off</b>, no reinvestment — passive balance-sheet tightening</span></div>
 <div class="row"><span class="rv">≈1.10</span><span class="rk"><b>EUR/USD</b> — euro down ≈4% vs USD since September</span></div>
-</div><p class="src">Sources: ECB key rates and MP statement, 29 Oct 2026; ECB account of 28–29 Oct meeting (pub. 26 Nov 2026); Eurostat HICP; ECB Sep 2026 staff projections; market odds from LSEG via Trading Economics (18 Nov), ECB Watch and rateprobability.com (23 Nov), WatchTower (23 Nov); Bund 3.22% on 25 Nov (Trading Economics); OAT 4.75% on 26 Nov (Banque de France via Idéal Investisseur); BTP 4.42% on 4 Nov (Il Sole 24 Ore).</p></div></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div></div></section>
+</div><div class="table-wrap support"><table class="demote"><tr><th>Key ECB rates (from 16 Sep 2026)</th><th class="num">Level</th></tr><tr><td>Deposit facility (DFR)</td><td class="num">2.50%</td></tr><tr><td>Main refinancing (MRO)</td><td class="num">2.65%</td></tr><tr><td>Marginal lending (MLF)</td><td class="num">2.90%</td></tr></table></div>
+<div class="kpi solo support"><div class="v">82–95%</div><div class="k">market-implied odds of +25 bp on 17 Dec; peak DFR ≈3% by mid-2027</div></div>
+<figure><svg viewBox="0 0 760 190" role="img" class="chart"><text class="chart-lab" x="86" y="37" text-anchor="end">France</text><rect class="bar bar-gold" style="--d:0.00s" x="96" y="18" width="446" height="28" rx="4"/><text class="val-lab" x="552" y="37">4.75</text><text class="chart-lab" x="86" y="93" text-anchor="end">Italy</text><rect class="bar bar-steel" style="--d:0.10s" x="96" y="74" width="415" height="28" rx="4"/><text class="val-lab" x="521" y="93">4.42</text><text class="chart-lab" x="86" y="149" text-anchor="end">Germany</text><rect class="bar bar-ink" style="--d:0.20s" x="96" y="130" width="303" height="28" rx="4"/><text class="val-lab" x="409" y="149">3.22</text></svg>
+<figcaption>10-year sovereign yields (%), Nov 2026.</figcaption></figure>
+<p class="src">Sources: ECB key rates and MP statement, 29 Oct 2026; ECB account of 28–29 Oct meeting (pub. 26 Nov 2026); Eurostat HICP; ECB Sep 2026 staff projections; market odds from LSEG via Trading Economics (18 Nov), ECB Watch and rateprobability.com (23 Nov), WatchTower (23 Nov); Bund 3.22% on 25 Nov (Trading Economics); OAT 4.75% on 26 Nov (Banque de France via Idéal Investisseur); BTP 4.42% on 4 Nov (Il Sole 24 Ore).</p></div></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div></div></section>
 <section class="scene" id="external-shock" data-title="The external shock" aria-hidden="true" data-short="Shocks" data-presenter="Jessica"><div class="scene-inner"><div class="scene-head"><span class="chap-num">06</span><h2>The external shock is mainly on supply: energy, the dollar and Fed tightening</h2><span class="presenter p-jessica">Presenter: Jessica</span></div>
 <div class="cards">
 <div class="card hero-card"><h4>Energy</h4><p class="big">Brent ≈ $91–96</p><p>Up <span class="countup" data-to="50" data-pre="≈" data-suf="%">≈50%</span> y/y · gas prices tripled since the conflict began (<span class="countup" data-to="97" data-pre="≈€" data-suf="/MWh">≈€97/MWh</span>, late Oct)</p><div class="brent-bars" aria-hidden="true"><div class="bb bb-lo"><span class="bb-v">$71</span><span class="bb-track"><i style="--h:77.17%"></i></span><span class="bb-c">Before the shock</span></div><div class="bb bb-hi"><span class="bb-v">$92</span><span class="bb-track"><i style="--h:100%"></i></span><span class="bb-c">Late Oct</span></div></div><p><span class="tag">AD–AS: SRAS ← left: π ↑, Y ↓</span></p></div>
@@ -855,20 +917,19 @@ figure{display:block}
 <div>
 <figure><p class="scrub-readout" id="scrubUnempOut">Oct 2026 · Unemployment 6.6%</p><svg viewBox="0 0 760 300" role="img" class="chart scrubbable" id="chartUnemp"><line class="grid" x1="58" y1="210.0" x2="716" y2="210.0"/><text class="axis-lab" x="50" y="214.0" text-anchor="end">6</text><line class="grid" x1="58" y1="150.0" x2="716" y2="150.0"/><text class="axis-lab" x="50" y="154.0" text-anchor="end">6.25</text><line class="grid" x1="58" y1="90.0" x2="716" y2="90.0"/><text class="axis-lab" x="50" y="94.0" text-anchor="end">6.5</text><line class="grid" x1="58" y1="30.0" x2="716" y2="30.0"/><text class="axis-lab" x="50" y="34.0" text-anchor="end">6.75</text><polyline class="line series-main draw" pathLength="1" points="58.0,186.0 152.0,138.0 246.0,162.0 340.0,138.0 434.0,114.0 528.0,114.0 622.0,90.0 716.0,66.0" fill="none"/><text class="axis-lab" x="58.0" y="284" text-anchor="middle">Jan 26</text><text class="axis-lab" x="152.0" y="284" text-anchor="middle">Apr</text><text class="axis-lab" x="246.0" y="284" text-anchor="middle">May</text><text class="axis-lab" x="340.0" y="284" text-anchor="middle">Jun</text><text class="axis-lab" x="434.0" y="284" text-anchor="middle">Jul</text><text class="axis-lab" x="528.0" y="284" text-anchor="middle">Aug</text><text class="axis-lab" x="622.0" y="284" text-anchor="middle">Sep</text><text class="axis-lab" x="716.0" y="284" text-anchor="middle">Oct</text><circle class="point" cx="716.0" cy="66.0" r="4"/><text class="val-lab" x="710.0" y="56.0" text-anchor="end">Oct 6.6</text><g class="scrub-layer" id="scrubUnempLayer"><line class="scrub-line" x1="716" y1="12" x2="716" y2="248"/><circle class="scrub-dot" cx="716" cy="66" r="5.5"/></g></svg>
 <figcaption>Unemployment rate (%), 2026 — Jan and Apr–Oct (Feb–Mar not published); final point: Oct 2026 = 6.6% (Eurostat).</figcaption></figure>
-<figure class="support"><p class="scrub-readout" id="scrubWageOut">Q1–Q3 2027 · Wage tracker 2.6%</p><svg viewBox="0 0 760 300" role="img" class="chart scrubbable" id="chartWage"><line class="grid" x1="58" y1="244.0" x2="716" y2="244.0"/><text class="axis-lab" x="50" y="248.0" text-anchor="end">0</text><line class="grid" x1="58" y1="133.0" x2="716" y2="133.0"/><text class="axis-lab" x="50" y="137.0" text-anchor="end">2</text><line class="grid" x1="58" y1="22.0" x2="716" y2="22.0"/><text class="axis-lab" x="50" y="26.0" text-anchor="end">4</text><rect class="bar bar-steel" style="--d:0.00s" x="97.2" y="44.2" width="86.0" height="199.8" rx="4"/><text class="val-lab" x="140.2" y="36.2" text-anchor="middle">3.6%</text><text class="axis-lab" x="140.2" y="266" text-anchor="middle">Comp/employee Q1</text><text class="axis-lab" x="140.2" y="280" text-anchor="middle">26</text><rect class="bar bar-steel" style="--d:0.09s" x="261.8" y="60.9" width="86.0" height="183.1" rx="4"/><text class="val-lab" x="304.8" y="52.9" text-anchor="middle">3.3%</text><text class="axis-lab" x="304.8" y="266" text-anchor="middle">Comp/employee Q2</text><text class="axis-lab" x="304.8" y="280" text-anchor="middle">26</text><rect class="bar bar-gold" style="--d:0.18s" x="426.2" y="96.9" width="86.0" height="147.1" rx="4"/><text class="val-lab" x="469.2" y="88.9" text-anchor="middle">2.65%</text><text class="axis-lab" x="469.2" y="266" text-anchor="middle">Wage tracker H2</text><text class="axis-lab" x="469.2" y="280" text-anchor="middle">26</text><rect class="bar bar-gold" style="--d:0.27s" x="590.8" y="99.7" width="86.0" height="144.3" rx="4"/><text class="val-lab" x="633.8" y="91.7" text-anchor="middle">2.6%</text><text class="axis-lab" x="633.8" y="266" text-anchor="middle">Wage tracker</text><text class="axis-lab" x="633.8" y="280" text-anchor="middle">2027 Q1–Q3</text><g class="scrub-layer" id="scrubWageLayer"><line class="scrub-line" x1="633.8" y1="12" x2="633.8" y2="250"/><circle class="scrub-dot" cx="633.8" cy="99.7" r="5.5"/></g></svg>
-<figcaption>Wage growth (% y/y): compensation per employee and the ECB wage tracker.</figcaption></figure>
-</div>
-<div>
 
-<div class="callout support"><h3>Policy implication</h3><p><strong>A gradual 25 bp, not 50 bp</strong> — enough to anchor expectations without forcing unnecessary job losses.</p></div>
 </div>
+
 </div>
 <div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="rows demote">
 <div class="row"><span class="rv">+0.3–0.4 pp</span><span class="rk"><b>Unemployment up since spring</b> — 420,000 more unemployed y/y <span class="fx">→</span> moving down the Phillips curve, slack emerging</span></div>
 <div class="row"><span class="rv">2.5–2.8%</span><span class="rk"><b>Wage tracker, rest of 2026</b> — with productivity ≈0.5–1% <span class="fx">→</span> unit-labour-cost inflation ≈2%</span></div>
 <div class="row"><span class="rv">≠ wages</span><span class="rk"><b>Labour is not the source of 4% inflation</b> — energy <em>shifted</em> the Phillips curve (supply shock), not a move along it</span></div>
 <div class="row"><span class="rv">2.0% → 2.5%</span><span class="rk"><b>Consumers' 5-yr expectations, 2 years</b> — if that persists, the curve shifts up</span></div>
-</div><p class="src">Sources: Eurostat unemployment releases (Mar–Oct 2026; Feb–Mar 2026 not shown); ECB MP statement 29 Oct 2026 (compensation per employee, wage tracker); ECB account of Oct 2026 meeting (consumer expectations). Productivity range is a team assumption.</p></div></div><div class="takeaway">Cooling labour market: <b>the danger is expectations, not wages.</b></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
+</div><div class="callout support"><h3>Policy implication</h3><p><strong>A gradual 25 bp, not 50 bp</strong> — enough to anchor expectations without forcing unnecessary job losses.</p></div>
+<figure class="support"><p class="scrub-readout" id="scrubWageOut">Q1–Q3 2027 · Wage tracker 2.6%</p><svg viewBox="0 0 760 300" role="img" class="chart scrubbable" id="chartWage"><line class="grid" x1="58" y1="244.0" x2="716" y2="244.0"/><text class="axis-lab" x="50" y="248.0" text-anchor="end">0</text><line class="grid" x1="58" y1="133.0" x2="716" y2="133.0"/><text class="axis-lab" x="50" y="137.0" text-anchor="end">2</text><line class="grid" x1="58" y1="22.0" x2="716" y2="22.0"/><text class="axis-lab" x="50" y="26.0" text-anchor="end">4</text><rect class="bar bar-steel" style="--d:0.00s" x="97.2" y="44.2" width="86.0" height="199.8" rx="4"/><text class="val-lab" x="140.2" y="36.2" text-anchor="middle">3.6%</text><text class="axis-lab" x="140.2" y="266" text-anchor="middle">Comp/employee Q1</text><text class="axis-lab" x="140.2" y="280" text-anchor="middle">26</text><rect class="bar bar-steel" style="--d:0.09s" x="261.8" y="60.9" width="86.0" height="183.1" rx="4"/><text class="val-lab" x="304.8" y="52.9" text-anchor="middle">3.3%</text><text class="axis-lab" x="304.8" y="266" text-anchor="middle">Comp/employee Q2</text><text class="axis-lab" x="304.8" y="280" text-anchor="middle">26</text><rect class="bar bar-gold" style="--d:0.18s" x="426.2" y="96.9" width="86.0" height="147.1" rx="4"/><text class="val-lab" x="469.2" y="88.9" text-anchor="middle">2.65%</text><text class="axis-lab" x="469.2" y="266" text-anchor="middle">Wage tracker H2</text><text class="axis-lab" x="469.2" y="280" text-anchor="middle">26</text><rect class="bar bar-gold" style="--d:0.27s" x="590.8" y="99.7" width="86.0" height="144.3" rx="4"/><text class="val-lab" x="633.8" y="91.7" text-anchor="middle">2.6%</text><text class="axis-lab" x="633.8" y="266" text-anchor="middle">Wage tracker</text><text class="axis-lab" x="633.8" y="280" text-anchor="middle">2027 Q1–Q3</text><g class="scrub-layer" id="scrubWageLayer"><line class="scrub-line" x1="633.8" y1="12" x2="633.8" y2="250"/><circle class="scrub-dot" cx="633.8" cy="99.7" r="5.5"/></g></svg>
+<figcaption>Wage growth (% y/y): compensation per employee and the ECB wage tracker.</figcaption></figure>
+<p class="src">Sources: Eurostat unemployment releases (Mar–Oct 2026; Feb–Mar 2026 not shown); ECB MP statement 29 Oct 2026 (compensation per employee, wage tracker); ECB account of Oct 2026 meeting (consumer expectations). Productivity range is a team assumption.</p></div></div><div class="takeaway">Cooling labour market: <b>the danger is expectations, not wages.</b></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
 
 </div></section>
 <section class="scene" id="taylor" data-title="Taylor rule and real rates" aria-hidden="true" data-short="Taylor" data-presenter="Yedige"><div class="scene-inner"><div class="scene-head"><span class="chap-num">10</span><h2>Taylor rule and real-rate measure says policy is too loose</h2><span class="presenter p-yedige">Presenter: Yedige</span></div>
@@ -943,13 +1004,15 @@ figure{display:block}
 <figcaption>Risk placements are team judgments. Gold = inflation risk (upside); steel = growth / disinflation risk.</figcaption></figure>
 <div class="risk-legend support"><div class="risk-item inf"><span class="risk-n">1</span>Energy re-escalation</div><div class="risk-item inf"><span class="risk-n">2</span>Second-round wage effects</div><div class="risk-item inf"><span class="risk-n">3</span>Euro depreciation</div><div class="risk-item inf"><span class="risk-n">4</span>Fiscal expansion</div><div class="risk-item inf"><span class="risk-n">5</span>Tariffs / supply chains</div><div class="risk-item gro"><span class="risk-n">6</span>Weak consumption</div><div class="risk-item gro"><span class="risk-n">7</span>France downturn / spreads</div><div class="risk-item gro"><span class="risk-n">8</span>Credit tightening</div><div class="risk-item gro"><span class="risk-n">9</span>Global slowdown / AI equity sell-off</div><div class="risk-item gro"><span class="risk-n">10</span>Rising unemployment</div></div>
 </div>
-<div><div class="hike-sum support"><h3>Hike 25 bp ★</h3><p><b>Benefits:</b> policy modestly above neutral; protects credibility</p><p><b>Costs:</b> adds drag on weak consumers + credit</p><p><b>Verdict: Recommend</b></p></div><div class="rows support opt-rows"><div class="row"><span class="rk"><b>Cut 25 bp</b> <span class="fx">→</span> <b>Rejected</b></span></div><div class="row"><span class="rk"><b>Hold at 2.50%</b> <span class="fx">→</span> <b>Second best</b></span></div></div></div>
+
 </div>
 <div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="table-wrap"><table class="demote"><tr><th></th><th>Cut 25 bp</th><th>Hold at 2.50%</th><th class="hl">Hike 25 bp ★</th></tr>
 <tr><td><strong>Benefits</strong></td><td>Supports France, Italy + households; eases spreads</td><td>Keeps options open; waits for Dec projections</td><td class="hl">Policy modestly above neutral; protects credibility</td></tr>
 <tr><td><strong>Costs</strong></td><td>Real rate falls further below neutral as π hits 4%</td><td>Real rate drifts lower as expectations rise: passive easing</td><td class="hl">Adds drag on weak consumers + credit</td></tr>
 <tr><td><strong>Unintended</strong></td><td>Weaker euro → more imported inflation; de-anchoring</td><td>Markets read dovish vs 82–95% pricing</td><td class="hl">Wider sovereign spreads (TPI backstop available)</td></tr>
-<tr><td><strong>Verdict</strong></td><td>Reject</td><td>Second best</td><td class="hl"><strong>Recommend</strong></td></tr></table></div><p class="src">Sources: ECB MP statement and account of Oct 2026 meeting (risk assessment); risk placements are team judgments. TPI = ECB Transmission Protection Instrument.</p></div></div><div class="takeaway">The 1970s lesson: <b>de-anchored expectations cost far more later</b> — one reversible 25 bp balances both risks.</div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
+<tr><td><strong>Verdict</strong></td><td>Reject</td><td>Second best</td><td class="hl"><strong>Recommend</strong></td></tr></table></div><div class="hike-sum support"><h3>Hike 25 bp ★</h3><p><b>Benefits:</b> policy modestly above neutral; protects credibility</p><p><b>Costs:</b> adds drag on weak consumers + credit</p><p><b>Verdict: Recommend</b></p></div>
+<div class="rows support opt-rows"><div class="row"><span class="rk"><b>Cut 25 bp</b> <span class="fx">→</span> <b>Rejected</b></span></div><div class="row"><span class="rk"><b>Hold at 2.50%</b> <span class="fx">→</span> <b>Second best</b></span></div></div>
+<p class="src">Sources: ECB MP statement and account of Oct 2026 meeting (risk assessment); risk placements are team judgments. TPI = ECB Transmission Protection Instrument.</p></div></div><div class="takeaway">The 1970s lesson: <b>de-anchored expectations cost far more later</b> — one reversible 25 bp balances both risks.</div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
 
 </div></section>
 <section class="scene" id="recommendation" data-title="Recommendation to the Governing Council" aria-hidden="true" data-short="Decision" data-presenter="Yang"><div class="scene-inner"><div class="scene-head"><span class="chap-num">14</span><h2>Raise all three key rates by 25 bp</h2><span class="presenter p-yang">Presenter: Yang</span></div>
