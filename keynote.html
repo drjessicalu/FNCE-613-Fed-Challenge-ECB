@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fed Challenge — ECB Briefing: Hike 25 bp Now, Then Pause</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root, html[data-theme="dark"]{
 --bg0:#081226;--bg1:#0A1E3C;--bg2:#0D2B52;
@@ -732,6 +735,53 @@ figcaption{font-size:clamp(10px,1.2vh,11.5px);margin-top:3px}
        as the chart's key); verdict + option rows now live in Data+ --- */
 #risks .split{grid-template-columns:1fr}
 #risks .data-card .hike-sum{margin-bottom:12px}
+}
+
+/* ================================================================
+   KEYNOTE NY-TYPE OVERRIDES — pass 3, 2026-12-05 (keynote.html only)
+   Trial of the competing NY team's typography: Archivo (variable,
+   wdth 62..125 / wght 100..900) for display and body, IBM Plex Mono
+   (400/500) wherever numbers are the visual subject, and the NY
+   type scale — vw-based clamps, each capped with a vh term so the
+   zero-scroll structure survives at 1440x900. No text, numbers,
+   headlines, chart data or layout structure changed.
+   ================================================================ */
+@media screen{
+/* --- font stacks: Archivo everywhere; scene base size = NY body clamp --- */
+body{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+.scene-inner{font-size:clamp(14px,.42vw + 9.6px,18px)}
+/* --- numbers in IBM Plex Mono (500 = heaviest loaded weight) --- */
+.kpi .v,.hn .v,.b-val,.rate .v,.stat-v,.card .big,.hero-bp,.bb-v,.row .rv,.scrub-readout,.map-readout,.chap-num,td.num,th.num,#financial-conditions .data-card td{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.kpi .v,.hn .v,.b-val,.rate .v,.row .rv,.hero-bp,.card .big,.bb-v{font-weight:500}
+#methods .kpi .v{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+/* --- headlines: Archivo bold, expanded (wdth 125), NY headline clamp --- */
+.scene-head h2{font-weight:700;font-stretch:125%;font-size:min(clamp(22px,1.25vw + 12px,40px),4.6vh);line-height:1.14}
+/* --- cover: the claim line takes the NY cover-title scale;
+       the +25 bp hero takes the NY hero-num scale --- */
+.cover-scene .claim{font-weight:700;font-stretch:125%;font-size:min(clamp(25px,1.75vw + 12px,46px),5.4vh);line-height:1.22;max-width:980px}
+.hero-bp{font-size:min(clamp(88px,8.2vw + 24px,206px),23vh)}
+.cover-scene .rate .v,.cover-scene .kpi .v{font-size:clamp(24px,1.1vw + 14px,34px)}
+/* --- hero numbers (scenes 03, 07): NY big-num clamp --- */
+#current-conditions .hero-kpis .kpi .v{font-size:min(clamp(64px,5.2vw + 18px,150px),11vh)}
+#forecast .hn .v{font-size:min(clamp(64px,5.2vw + 18px,150px),11vh)}
+/* --- stat values: NY stat-pair clamp --- */
+.kpi .v{font-size:min(clamp(36px,2.4vw + 14px,66px),7vh)}
+#indicators .kpis.support .kpi .v{font-size:min(clamp(36px,2.4vw + 14px,66px),7vh)}
+#financial-conditions .kpi.solo .v{font-size:min(clamp(36px,2.4vw + 14px,66px),7vh)}
+#taylor .kpi.solo .v{font-size:min(clamp(36px,2.4vw + 14px,66px),7vh)}
+#taylor-inputs .b-val{font-size:min(clamp(36px,2.4vw + 14px,66px),7vh)}
+/* --- scene 14 three rates: NY readout clamp --- */
+#recommendation .rate .v{font-size:min(clamp(42px,3.3vw + 14px,84px),8vh)}
+/* --- scene 02 bottom strip values: NY tile-value clamp --- */
+#one-rate .map-side .stat-v,#one-rate .map-side .kpi .v{font-size:clamp(24px,1.1vw + 14px,34px)}
+/* --- scene 06: hero number toward the NY readout-big clamp;
+       support-card numbers to the tile-value clamp --- */
+#external-shock .card.hero-card .big{font-size:min(clamp(48px,3.4vw + 14px,88px),9.5vh)}
+#external-shock .card.support .big{font-size:clamp(24px,1.1vw + 14px,34px)}
+/* --- scene 01 face-off: expanded display type (size held at pass 1) --- */
+#ecb-vs-fed .fo-big{font-weight:750;font-stretch:125%}
+/* --- takeaway: NY cell-cap clamp, weight 600 --- */
+.takeaway{font-size:clamp(15px,.45vw + 11px,20px);font-weight:600}
 }
 
 </style>
