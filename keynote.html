@@ -632,7 +632,8 @@ figcaption{font-size:clamp(10px,1.2vh,11.5px);margin-top:3px}
 #forecast .scen-arrows{flex-direction:row;gap:8px}
 #forecast .scen-arrows .sa{flex:1 1 0;font-size:clamp(11px,1.4vh,13px);padding:6px 11px;line-height:1.3}
 /* --- 08 AD-AS: diagram column widened --- */
-#ad-as .split{grid-template-columns:1.35fr 1fr}
+#ad-as .split{grid-template-columns:1fr}
+#ad-as .split .chart{max-width:min(1180px,100%);margin:0 auto}
 /* --- 09 Phillips: unemployment chart dominant, wage chart secondary, callout slim --- */
 #phillips .split{grid-template-columns:1.5fr 1fr}
 #phillips .callout{padding:clamp(5px,.8vh,8px) 13px}
@@ -837,16 +838,16 @@ figure{display:block}
 </svg>
 <figcaption>SRAS₀ → SRAS₁: energy supply shock (π ↑, Y ↓). AD → AD₁: 25 bp hike + weaker confidence (π ↓, small output cost).</figcaption></figure></div>
 <div>
-<div class="table-wrap"><table class="demote"><tr><th>Force</th><th>Shift</th><th>Effect</th></tr>
+
+</div>
+</div>
+<div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><div class="table-wrap"><table class="demote"><tr><th>Force</th><th>Shift</th><th>Effect</th></tr>
 <tr><td><strong>Energy +21% y/y</strong> (dominant)</td><td>SRAS <span class="fx">→</span> left</td><td>π ↑, Y ↓ — monetary policy cannot undo it directly</td></tr>
 <tr><td><strong>Confidence –17.9</strong> · tighter credit · fiscal tightening 2027</td><td>AD <span class="fx">→</span> left</td><td>Demand cools</td></tr>
 <tr><td><strong>Cut</strong></td><td>AD <span class="fx">→</span> right</td><td>Y ↑ but π ↑ — while expectations already rise</td></tr>
 <tr><td><strong>Hold</strong></td><td>Real rate ↓ as Eπ ↑</td><td>AD drifts right = <b>passive easing</b></td></tr>
 <tr><td><strong>Hike 25 bp ★</strong></td><td>AD <span class="fx">→</span> slightly left</td><td>Leans on second-round effects; gap only ≈ –0.5% → small output cost</td></tr>
-</table></div>
-</div>
-</div>
-<div class="takeaway">Policy can't fix a supply shock — <b>it can only stop it spreading into expectations.</b></div>
+</table></div></div></div><div class="takeaway">Policy can't fix a supply shock — <b>it can only stop it spreading into expectations.</b></div><div class="data-row"><button class="data-btn" type="button" aria-expanded="false">Data +</button></div>
 <p class="src">Sources: Stylised diagram by the team; data from Eurostat and the European Commission.</p>
 </div></section>
 <section class="scene" id="phillips" data-title="Phillips curve" aria-hidden="true" data-short="Phillips" data-presenter="Philipp"><div class="scene-inner"><div class="scene-head"><span class="chap-num">09</span><h2>Phillips curve: the labour market is cooling, not driving inflation</h2><span class="presenter p-philipp">Presenter: Philipp</span></div>
