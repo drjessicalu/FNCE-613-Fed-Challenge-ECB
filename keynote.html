@@ -1177,6 +1177,13 @@ html[data-theme="light"] .pill-on{color:#FFFDF4}
 #financial-conditions .fc-hero,#financial-conditions .takeaway,#external-shock .shock-link,#external-shock .shock-band{opacity:1!important;animation:none!important}
 }
 
+
+/* pass 6.6: cover becomes a title page — name + team only */
+.cover-title{font-size:clamp(52px,7.2vw,104px);font-weight:300;letter-spacing:-.01em;line-height:1.04;color:var(--ink,#F2EFE9);margin:auto 0}
+.cover-scene .scene-inner{justify-content:flex-start}
+.cover-scene .cta-row{margin-top:auto}
+.data-card .cover-call,.data-card .cover-chart,.data-card .cover-rates,.data-card .cover-why{margin:14px 0}
+.data-card figure.cover-chart svg{width:100%;height:auto}
 </style>
 <noscript><style>
 .topbar,.progress,.controls,.drawer,.scrim,.map-toggle,.scrub-layer,.chapbar,.cta-row{display:none!important}
@@ -1215,17 +1222,27 @@ figure{display:block}
 <div class="cover-stars" aria-hidden="true"></div>
 <div class="cover-top">
 <div class="cover-team">
-<p class="eyebrow">ECB · FNCE 6130 Macroeconomics · Fed Challenge</p>
+<p class="eyebrow">FNCE 6130 Macroeconomics · Fed Challenge</p>
 <p class="team">Presented by <strong>Kaniksha Desai · Roger Jin · Jessica Lu · Philipp Nonnast · Yedige Tlegenov · Yang Ye</strong></p>
-</div>
-<div class="cover-call">
-<p class="call-lab">Our call for December</p>
-<div class="pills"><span class="pill pill-on">Raise 25 bp</span><span class="pill">Hold</span><span class="pill">Cut</span></div>
-</div>
+<h1 class="cover-title">European Central Bank</h1>
 </div>
 
-<p class="claim">Raise all three key rates by 25 basis points — then a data-dependent pause, meeting by meeting.</p>
-<figure class="cover-chart"><svg viewBox="0 0 1200 250" role="img" class="chart" id="chartCoverStep">
+</div>
+
+
+
+
+
+<div class="cta-row">
+<button type="button" class="cta primary" id="startBtn">Start →</button>
+<button class="data-btn" type="button" aria-expanded="false">Data +</button>
+</div>
+
+<p class="cover-hint">Use ← → or the chapter list to present · 0–15 jump · F fullscreen · T theme</p>
+<div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><h3>Details</h3><p class="dl-note">A monetary policy briefing to the ECB Governing Council · Meeting of 16–17 December 2026</p><h3>Our recommendation</h3><div class="cover-call">
+<p class="call-lab">Our call for December</p>
+<div class="pills"><span class="pill pill-on">Raise 25 bp</span><span class="pill">Hold</span><span class="pill">Cut</span></div>
+</div><p class="claim">Raise all three key rates by 25 basis points — then a data-dependent pause, meeting by meeting.</p><figure class="cover-chart"><svg viewBox="0 0 1200 250" role="img" class="chart" id="chartCoverStep">
 <line class="grid" x1="64" y1="182" x2="1180" y2="182"/><text class="axis-lab" x="56" y="186" text-anchor="end">0</text>
 <line class="grid" x1="64" y1="111" x2="1180" y2="111"/><text class="axis-lab" x="56" y="115" text-anchor="end">2</text>
 <line class="grid" x1="64" y1="40" x2="1180" y2="40"/><text class="axis-lab" x="56" y="44" text-anchor="end">4</text>
@@ -1246,8 +1263,7 @@ figure{display:block}
 <text class="axis-lab" x="930" y="240" text-anchor="middle">2025</text>
 <text class="axis-lab" x="1040" y="240" text-anchor="middle">2026</text>
 </svg>
-</figure>
-<div class="cover-rates">
+</figure><div class="cover-rates">
 <div class="hb-head"><span class="hb-panel-lab">Key rates</span><span class="hb-panel-note">Today → proposed · scale 0–3.5%</span></div>
 <div class="hb-pair">
 <div class="hbar"><span class="hb-lab">Deposit facility rate (DFR)</span><span class="hb-track"><i class="hb-fill steel" style="width:71.4%"></i></span><span class="hb-val">2.50%</span></div>
@@ -1261,19 +1277,11 @@ figure{display:block}
 <div class="hbar"><span class="hb-lab">Marginal lending rate (MLF)</span><span class="hb-track"><i class="hb-fill steel" style="width:82.9%"></i></span><span class="hb-val">2.90%</span></div>
 <div class="hbar"><span class="hb-lab sub">Proposed</span><span class="hb-track"><i class="hb-fill gold" style="width:90%"></i></span><span class="hb-val gold">3.15%</span></div>
 </div>
-</div>
-<div class="cover-why">
+</div><div class="cover-why">
 <div class="why"><span class="why-lab">Inflation</span><span class="why-txt">3.7% in November (flash) — almost twice target</span></div>
 <div class="why"><span class="why-lab">Real DFR</span><span class="why-txt">–0.8% → 0.0% — at or below neutral</span></div>
 <div class="why"><span class="why-lab">Taylor rule</span><span class="why-txt">implied rate 2.75–2.90%</span></div>
-</div>
-<div class="cta-row">
-<button type="button" class="cta primary" id="startBtn">Start →</button>
-<button class="data-btn" type="button" aria-expanded="false">Data +</button>
-</div>
-
-<p class="cover-hint">Use ← → or the chapter list to present · 0–15 jump · F fullscreen · T theme</p>
-<div class="data-layer" hidden><div class="data-card"><button class="data-close" type="button" aria-label="Close data panel">×</button><h3>Details</h3><p class="dl-note">A monetary policy briefing to the ECB Governing Council · Meeting of 16–17 December 2026</p><h3>Presenters</h3><div class="presenter-legend" aria-label="Presenters">
+</div><h3>Presenters</h3><div class="presenter-legend" aria-label="Presenters">
 <span class="pl-item"><span class="pdot" style="background:#A88BC0"></span>Kaniksha · 01, 03</span>
 <span class="pl-item"><span class="pdot" style="background:#7FA3C7"></span>Roger · 02, 04</span>
 <span class="pl-item"><span class="pdot" style="background:#C98A5E"></span>Jessica · 05, 06</span>
